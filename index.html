@@ -2,23 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Wayback to Deci | Classic Minecraft Decimation Server</title>
-    
+    <meta name="theme-color" content="#07070b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eef0f6" media="(prefers-color-scheme: light)">
+
     <!-- Font Inter (stile Apple/iOS) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- SEO & Metadata per Google e AI -->
     <meta name="description" content="Wayback to Deci is a community-driven server dedicated to recreating the authentic, classic Decimation experience with the original Bukovka map.">
     <meta name="keywords" content="Minecraft, Decimation, Decimation server, Bukovka map, Wayback to Deci, Minecraft apocalypse server, classic Decimation">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://paperocolui.github.io/waybacktodeci/">
 
     <!-- Open Graph & Social Media Embeds -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paperocolui.github.io/waybacktodeci/">
-    <meta property="og:title" content="Wayback to Deci - Classic Minecraft Decimation Server">
+    <meta property="og:title" content="Wayback to Deci | Classic Minecraft Decimation Server">
     <meta property="og:description" content="Recreating the authentic, classic Decimation experience with the original Bukovka map. Join our Discord community!">
     <meta property="twitter:card" content="summary_large_image">
 
@@ -30,477 +33,101 @@
       "name": "Wayback to Deci",
       "description": "Wayback to Deci is a community-driven Minecraft server project dedicated to bringing back the authentic, classic Decimation mod experience along with the official Bukovka map.",
       "genre": ["Apocalypse", "Survival", "PvP"],
-      "gamePlatform": "Minecraft"
+      "gamePlatform": "Minecraft",
+      "sameAs": ["https://www.tiktok.com/@paperodepaperi", "https://www.youtube.com/@WaybacktoDeci", "https://www.instagram.com/waybacktodeci"]
     }
     </script>
 
-    <style>
-        /* CSS Reset & Variable Setup */
-        :root {
-            --bg-color: #0b0c10;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --accent-color: #5865F2;
-            --accent-hover: #4752C4;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --ios-radius: 20px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* iOS Blur Navigation Bar */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 70px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 40px;
-            background: rgba(11, 12, 16, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--card-border);
-            z-index: 1000;
-        }
-
-        nav .logo {
-            font-size: 1.1rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: #fff;
-            text-decoration: none;
-            transition: opacity 0.2s;
-        }
-
-        nav .logo:hover {
-            opacity: 0.8;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-
-        nav ul li a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        nav ul li a:hover {
-            color: #fff;
-        }
-
-        /* Hero Section con Sfondo Sfocato dall'Immagine */
-        .hero-container {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: -5%;
-            left: -5%;
-            width: 110%;
-            height: 110%;
-            background: url('bg.jpg') no-repeat center center/cover;
-            filter: blur(12px) brightness(0.45);
-            transform: scale(1.05);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            max-width: 800px;
-            padding: 0 20px;
-            animation: fadeIn 1s ease-out;
-        }
-
-        .badge-coming-soon {
-            display: inline-block;
-            padding: 6px 16px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #f3f4f6;
-            margin-bottom: 20px;
-        }
-
-        .hero-content h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            line-height: 1.1;
-            margin-bottom: 15px;
-            background: linear-gradient(180deg, #FFFFFF 0%, #A1A1A1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-content p {
-            font-size: 1.25rem;
-            color: #d1d5db;
-            margin-bottom: 35px;
-            font-weight: 400;
-        }
-
-        /* Bottoni Stile iOS Glassmorphism */
-        .btn-discord {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: var(--accent-color);
-            color: #ffffff;
-            padding: 18px 42px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 40px;
-            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.35);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .btn-discord:hover {
-            background: var(--accent-hover);
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 15px 35px rgba(88, 101, 242, 0.5);
-        }
-
-        /* Layout Principale del Contenuto */
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 100px 20px;
-        }
-
-        section {
-            margin-bottom: 90px;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 25px;
-            color: #ffffff;
-        }
-
-        .ios-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: var(--ios-radius);
-            padding: 35px;
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .ios-card:hover {
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .disclaimer-box {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        /* Grid per Community e Listing Link */
-        .listings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .link-button {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 20px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-
-        .link-button:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateX(4px);
-        }
-
-        /* Lista Requisiti Builder */
-        .req-list {
-            list-style: none;
-            margin: 20px 0;
-        }
-
-        .req-list li {
-            position: relative;
-            padding-left: 28px;
-            margin-bottom: 12px;
-            color: #d1d5db;
-        }
-
-        .req-list li::before {
-            content: "•";
-            position: absolute;
-            left: 10px;
-            color: var(--accent-color);
-            font-size: 1.3rem;
-            line-height: 1;
-        }
-
-        /* Notizie */
-        .news-item {
-            margin-bottom: 25px;
-        }
-
-        .news-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .news-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .news-date {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--accent-color);
-            background: rgba(88, 101, 242, 0.15);
-            padding: 4px 12px;
-            border-radius: 12px;
-        }
-
-        .news-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        .news-body {
-            color: #d1d5db;
-            font-size: 0.95rem;
-            white-space: pre-line;
-        }
-
-        .news-body a, .ios-card a {
-            color: #5865F2;
-            text-decoration: none;
-        }
-
-        .news-body a:hover, .ios-card a:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--card-border);
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Responsive Mobile Layout */
-        @media (max-width: 768px) {
-            nav { padding: 0 20px; }
-            nav ul { display: none; }
-            .hero-content h1 { font-size: 2.5rem; }
-            .hero-content p { font-size: 1rem; }
-            .btn-discord { padding: 15px 30px; font-size: 1rem; }
-            .container { padding: 60px 15px; }
-            .ios-card { padding: 22px; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 
-    <!-- iOS Blur Navbar -->
-    <nav>
-        <a href="#" class="logo">WAYBACK TO DECI</a>
-        <ul>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#community">Community & Listings</a></li>
-            <li><a href="#builder">Joining Building Team</a></li>
-            <li><a href="#news">Latest News & Updates</a></li>
+    <!-- Top bar -->
+    <header class="topbar glass">
+        <a href="index.html" class="logo">WAYBACK TO DECI</a>
+        <ul class="links">
+            <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+            <li><a href="community.html" data-i18n="nav_community">Community &amp; Listings</a></li>
+            <li><a href="building-team.html" data-i18n="nav_building">Joining Building Team</a></li>
+            <li><a href="news.html" data-i18n="nav_news">Latest News &amp; Updates</a></li>
         </ul>
+        <div class="lang">
+            <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language" data-i18n-aria="lang"></button>
+            <ul class="lang-menu" role="menu"></ul>
+        </div>
+    </header>
+
+    <!-- Bottom tab bar (phones and tablets) -->
+    <nav class="tabbar glass">
+        <a href="index.html" aria-current="page" aria-label="Home" data-i18n-aria="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg></a>
+        <a href="about.html" aria-label="About Us" data-i18n-aria="nav_about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></a>
+        <a href="community.html" aria-label="Social Media &amp; Community Listings" data-i18n-aria="page_community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.3" cy="9" r="2.6"/><path d="M17.6 14.2c2.5.3 4 2.2 4 5"/></svg></a>
+        <a href="building-team.html" aria-label="Joining Building Team" data-i18n-aria="nav_building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg></a>
+        <a href="news.html" aria-label="Latest News &amp; Updates" data-i18n-aria="nav_news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg></a>
     </nav>
 
-    <!-- Hero Section -->
-    <div class="hero-container">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <span class="badge-coming-soon">Coming Soon</span>
-            <h1>Wayback to Deci</h1>
-            <p>Recreating the authentic, classic Minecraft Decimation experience with the original Bukovka map.</p>
-            <a href="https://discord.gg/eGAmnQsYCA" target="_blank" class="btn-discord">
-                <span>Join Official Discord</span>
-            </a>
+    <main>
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="photo"></div>
+            <div class="veil"></div>
+            <div class="hero-content">
+                <span class="badge glass"><span data-i18n="badge">Coming Soon</span></span>
+                <h1>Wayback to Deci</h1>
+                <p data-i18n="tagline">Recreating the authentic, classic Minecraft Decimation experience with the original Bukovka map.</p>
+                <a href="https://discord.gg/eGAmnQsYCA" target="_blank" rel="noopener" class="btn-discord">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.7v-3.7h-3A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg>
+                    <span data-i18n="cta">Join Official Discord</span>
+                </a>
+                <div class="quick">
+                    <a href="about.html" class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg><span data-i18n="nav_about">About Us</span><svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></a>
+                    <a href="news.html" class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg><span data-i18n="nav_news">Latest News &amp; Updates</span><svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></a>
+                    <a href="community.html" class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.3" cy="9" r="2.6"/><path d="M17.6 14.2c2.5.3 4 2.2 4 5"/></svg><span data-i18n="page_community">Social Media &amp; Community Listings</span><svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></a>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <!-- Main Content Container -->
-    <div class="container">
+        <div class="container home-below">
+            <!-- Most recent news -->
+            <a href="news.html" class="latest glass">
+                <span class="ic c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg></span>
+                <span class="latest-text">
+                    <span class="eyebrow"><span data-i18n="nav_news">Latest News &amp; Updates</span><span class="news-date">30/11/2026</span></span>
+                    <b data-i18n="n3_title">Update &amp; News</b>
+                </span>
+                <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
+            </a>
 
-        <!-- About Us -->
-        <section id="about">
-            <h2 class="section-title">About Us</h2>
-            <div class="ios-card">
-                <p>Wayback to Deci is a community-driven server dedicated to recreating the authentic, classic Decimation experience. After the official Decimation servers shut down, many projects attempted to emerge and be the new playable servers, but all of them ended in a short time and none captured the old vibes. As veteran players who experienced those servers firsthand, we decided to bring back the gameplay and atmosphere we all miss.</p>
-                <br>
-                <p><strong>What we are currently working on:</strong><br>
-                Rebuilding Bukovka: We are carefully rebuilding the official Bukovka map using videos and photos to ensure total accuracy. Since the project is currently in development, the server is not public yet. Consider joining our Discord server to get updated!</p>
-                
-                <div class="disclaimer-box">
-                    Disclaimer: This is an independent community project and is not affiliated with BoehMod, Mojang, or Microsoft. We are only using the Decimation mod for the server.
-                </div>
+            <div class="tiles">
+                <a href="about.html" class="tile glass">
+                    <span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></span>
+                    <span class="tile-title" data-i18n="nav_about">About Us</span>
+                    <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
+                </a>
+                <a href="community.html" class="tile glass">
+                    <span class="ic c-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.3" cy="9" r="2.6"/><path d="M17.6 14.2c2.5.3 4 2.2 4 5"/></svg></span>
+                    <span class="tile-title" data-i18n="page_community">Social Media &amp; Community Listings</span>
+                    <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
+                </a>
+                <a href="building-team.html" class="tile glass">
+                    <span class="ic c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg></span>
+                    <span class="tile-title" data-i18n="nav_building">Joining Building Team</span>
+                    <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
+                </a>
+                <a href="news.html" class="tile glass">
+                    <span class="ic c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg></span>
+                    <span class="tile-title" data-i18n="nav_news">Latest News &amp; Updates</span>
+                    <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
+                </a>
             </div>
-        </section>
+        </div>
+    </main>
 
-        <!-- Community & Listings -->
-        <section id="community">
-            <h2 class="section-title">Community & Listings</h2>
-            <div class="ios-card">
-                <p style="margin-bottom: 15px;"><strong>Owner Discord:</strong> <span style="color: var(--accent-color); font-weight: 600;">paperocolui</span></p>
-                <p style="color: var(--text-muted); font-size: 0.95rem;">You can find and vote for Wayback to Deci across various platforms and server lists below:</p>
-
-                <div class="listings-grid">
-                    <a href="https://discord.me/wtdeci" target="_blank" class="link-button">
-                        <span>Discord.me</span> ↗
-                    </a>
-                    <a href="https://www.planetminecraft.com/server/wayback-to-deci-decimation-minecraft-server/" target="_blank" class="link-button">
-                        <span>Planet Minecraft</span> ↗
-                    </a>
-                    <a href="https://minecraftservers.org/server/693060" target="_blank" class="link-button">
-                        <span>MinecraftServers.org</span> ↗
-                    </a>
-                    <a href="https://www.minecraftiplist.com/server-tags/Waybacktodeci" target="_blank" class="link-button">
-                        <span>Minecraft IP List</span> ↗
-                    </a>
-                    <a href="https://discordbotlist.com/servers/wayback-to-deci-decimation-server" target="_blank" class="link-button">
-                        <span>Discord Bot List</span> ↗
-                    </a>
-                    <a href="https://discords.com/servers/1540712073472905288" target="_blank" class="link-button">
-                        <span>Discords.com</span> ↗
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Joining Building Team -->
-        <section id="builder">
-            <h2 class="section-title">Joining Building Team</h2>
-            <div class="ios-card">
-                <p><strong>Requirements to join the building team:</strong></p>
-                <ul class="req-list">
-                    <li>It is nice if you are good at building.</li>
-                    <li>You must be good at rebuilding precisely from videos/screenshots, etc... since we are rebuilding the map the most precise way possible (and trust me it isn't easy).</li>
-                    <li>You must have Premium Minecraft (Java).</li>
-                    <li>You must be reliable.</li>
-                    <li>It is really nice if you have played the official servers a lot.</li>
-                    <li>We probably won't accept people totally new to Decimation, however if you are really good at the previous requirements you may be accepted as well.</li>
-                </ul>
-                <p style="margin-top: 20px; font-weight: 500;">If you are interested contact me via DMs or via <a href="https://forms.gle/pPYbdjCQ6P5Wa6CH9" target="_blank">Google Form</a>.</p>
-            </div>
-        </section>
-
-        <!-- Latest News & Updates -->
-        <section id="news">
-            <h2 class="section-title">Latest News & Updates</h2>
-            
-            <!-- Announcement 2 (Most Recent) -->
-            <div class="ios-card news-item">
-                <div class="news-header">
-                    <span class="news-title">We are looking for builders</span>
-                    <span class="news-date">16/10/2026</span>
-                </div>
-                <div class="news-body">Hey everyone, we are currently looking for new builders to speed up the rebuilding of Bukovka.
-
-Requirements to join the building team:
-- It is nice if you are good at building.
-- You must be good at rebuilding precisely from videos/screenshots, etc... since we are rebuilding the map the most precise way possible (and trust me it isn't easy).
-- You must have Premium Minecraft (Java).
-- You must be reliable.
-- It is really nice if you have played the official servers a lot.
-- We probably won't accept people totally new to Decimation, however if you are really good at the previous requirements you may be accepted as well.
-
-If you are interested contact me via DMs or via <a href="https://forms.gle/pPYbdjCQ6P5Wa6CH9" target="_blank">Google Form</a>.</div>
-            </div>
-
-            <!-- Announcement 1 -->
-            <div class="ios-card news-item" style="margin-top: 25px;">
-                <div class="news-header">
-                    <span class="news-title">Wayback to Deci X Requiem Partnership Opportunity</span>
-                    <span class="news-date">10/10/2026</span>
-                </div>
-                <div class="news-body">We are currently discussing for a Partnership with Requiem team. It is aimed to have a collaboration to bring OG Decimation Experience back. There's currently a poll in Requiem Discord Server where you can choose between: 
-
-1. The joint collaboration for bringing back old Decimation experience together, including Bukovka and New York City maps!
-2. Requiem developing a brand new mod.
-
-Please check that and vote what you prefer! <a href="https://discord.gg/eGAmnQsYCA" target="_blank">Requiem - Decimation | v2.5</a> We will continue working on this project regardless of the result of the survey.</div>
-            </div>
-        </section>
-
-    </div>
-
-    <footer>
+    <footer data-i18n="disc">
         This is an independent community project and is not affiliated with BoehMod, Mojang, or Microsoft. We are only using the Decimation mod for the server.
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
