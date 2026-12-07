@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Wayback to Deci | Classic Minecraft Decimation Server</title>
-    <meta name="theme-color" content="#07070b" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#eef0f6" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: light)">
 
-    <!-- Font Inter (stile Apple/iOS) -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,800;0,900;1,800;1,900&family=Special+Elite&display=swap" rel="stylesheet">
 
     <!-- SEO & Metadata per Google e AI -->
     <meta name="description" content="Wayback to Deci is a community-driven server dedicated to recreating the authentic, classic Decimation experience with the original Bukovka map.">
@@ -39,13 +42,22 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
+    <script src="boot.js"></script>
 </head>
 <body>
-    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <!-- opening animation (first page of a visit) -->
+    <div class="intro" aria-hidden="true">
+        <div class="intro-logo"><span>W</span><span>a</span><span>y</span><span>b</span><span>a</span><span>c</span><span>k</span> <b>to</b> <span>D</span><span>e</span><span>c</span><span>i</span></div>
+        <div class="intro-bar"><i></i></div>
+    </div>
+    <!-- curtain between pages, scroll line, pointer glow -->
+    <div class="curtain" aria-hidden="true"></div>
+    <div class="scroll-line" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
 
     <!-- Top bar -->
     <header class="topbar glass">
-        <a href="index.html" class="logo">WAYBACK TO DECI</a>
+        <a href="index.html" class="logo">Wayback <b>to</b> Deci</a>
         <ul class="links">
             <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
             <li><a href="community.html" data-i18n="nav_community">Community &amp; Listings</a></li>
@@ -73,9 +85,9 @@
             <div class="photo"></div>
             <div class="veil"></div>
             <div class="hero-content">
-                <span class="badge glass"><span data-i18n="badge">Coming Soon</span></span>
-                <h1>Wayback to Deci</h1>
-                <p data-i18n="tagline">Recreating the authentic, classic Minecraft Decimation experience with the original Bukovka map.</p>
+                <span class="badge"><span data-i18n="badge">Coming Soon</span></span>
+                <h1><span>Wayback</span><span><em>to</em> Deci</span></h1>
+                <p class="tagline"><span data-i18n="tagline">Recreating the authentic, classic Minecraft Decimation experience with the original Bukovka map.</span></p>
                 <a href="https://discord.gg/eGAmnQsYCA" target="_blank" rel="noopener" class="btn-discord">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.7v-3.7h-3A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg>
                     <span data-i18n="cta">Join Official Discord</span>
@@ -89,6 +101,13 @@
         </div>
 
         <div class="container home-below">
+            <!-- Bukovka rebuild progress (figures from the 30/11/2026 news) -->
+            <a href="news.html" class="progress glass" aria-label="Bukovka Building Status">
+                <span class="progress-head"><span>Bukovka — map rebuild</span><b>40%</b></span>
+                <span class="bar"><i class="wip"></i><i class="done"></i></span>
+                <span class="progress-legend"><span><i class="k done"></i>Completed ~40%</span><span><i class="k wip"></i>Done + in progress ~2/3</span></span>
+            </a>
+
             <!-- Most recent news -->
             <a href="news.html" class="latest glass">
                 <span class="ic c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg></span>
@@ -101,27 +120,34 @@
 
             <div class="tiles">
                 <a href="about.html" class="tile glass">
+                    <span class="ch">01</span>
                     <span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></span>
                     <span class="tile-title" data-i18n="nav_about">About Us</span>
                     <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
                 </a>
                 <a href="community.html" class="tile glass">
+                    <span class="ch">02</span>
                     <span class="ic c-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.3" cy="9" r="2.6"/><path d="M17.6 14.2c2.5.3 4 2.2 4 5"/></svg></span>
                     <span class="tile-title" data-i18n="page_community">Social Media &amp; Community Listings</span>
                     <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
                 </a>
                 <a href="building-team.html" class="tile glass">
+                    <span class="ch">03</span>
                     <span class="ic c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg></span>
                     <span class="tile-title" data-i18n="nav_building">Joining Building Team</span>
                     <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
                 </a>
                 <a href="news.html" class="tile glass">
+                    <span class="ch">04</span>
                     <span class="ic c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg></span>
                     <span class="tile-title" data-i18n="nav_news">Latest News &amp; Updates</span>
                     <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
                 </a>
             </div>
         </div>
+
+        <!-- running strip (decorative) -->
+        <div class="marquee" aria-hidden="true"><div><span>Wayback to Deci</span><b>✦</b><span>Bukovka</span><b>✦</b><span>Decimation</span><b>✦</b><span>Wayback to Deci</span><b>✦</b><span>Bukovka</span><b>✦</b><span>Decimation</span><b>✦</b><span>Wayback to Deci</span><b>✦</b><span>Bukovka</span><b>✦</b><span>Decimation</span><b>✦</b><span>Wayback to Deci</span><b>✦</b><span>Bukovka</span><b>✦</b><span>Decimation</span><b>✦</b><span>Wayback to Deci</span><b>✦</b><span>Bukovka</span><b>✦</b><span>Decimation</span><b>✦</b><span>Wayback to Deci</span><b>✦</b><span>Bukovka</span><b>✦</b><span>Decimation</span><b>✦</b></div></div>
     </main>
 
     <footer data-i18n="disc">
@@ -129,5 +155,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="fx.js"></script>
 </body>
 </html>
