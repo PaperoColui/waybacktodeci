@@ -10,6 +10,18 @@
     var ICON = {};
     $$('[data-i]', $('#t-icons').content).forEach(function (el) { ICON[el.getAttribute('data-i')] = el.innerHTML; });
 
+    /* If anything stops this page, say so on the sign-in card instead of
+       leaving a spinner or an empty screen. */
+    function rescue(text) {
+        var load = document.getElementById('v-load');
+        if (!load || !load.classList.contains('on')) return;
+        load.classList.remove('on');
+        document.getElementById('v-login').classList.add('on');
+        if (text) document.getElementById('m-login').textContent = text;
+    }
+    window.addEventListener('error', function (e) { rescue('The page hit a problem: ' + (e.message || 'unknown error')); });
+    window.addEventListener('unhandledrejection', function (e) { rescue('The page hit a problem: ' + ((e.reason && e.reason.message) || e.reason || 'unknown error')); });
+
     /* ---------- small helpers ---------- */
     function view(id) {
         $$('.ad-view').forEach(function (v) { v.classList.toggle('on', v.id === id); });
@@ -80,11 +92,14 @@
         if (event === 'SIGNED_OUT' && S.entered) { setTimeout(leave, 0); }
     });
 
+    /* never wait more than a moment for a saved session: show the sign-in card */
+    setTimeout(function () { if (!S.entered && !recovering) rescue(''); }, 2500);
+
     sb.auth.getSession().then(function (r) {
         var session = r.data && r.data.session;
         if (recovering) { view('v-recover'); return; }
-        if (session) enter(session.user); else view('v-login');
-    }).catch(function () { view('v-login'); });
+        if (session) enter(session.user); else if (!S.entered) view('v-login');
+    }).catch(function () { if (!S.entered) view('v-login'); });
 
     $('#f-login').addEventListener('submit', function (e) {
         e.preventDefault();
