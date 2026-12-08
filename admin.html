@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Staff | Wayback to Deci</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: light)">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,800;0,900;1,800;1,900&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <!-- SEO & Metadata per Google e AI -->
+    <meta name="description" content="Wayback to Deci is a community-driven server dedicated to recreating the authentic, classic Decimation experience with the original Bukovka map.">
+    <meta name="keywords" content="Minecraft, Decimation, Decimation server, Bukovka map, Wayback to Deci, Minecraft apocalypse server, classic Decimation">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://paperocolui.github.io/waybacktodeci/admin.html">
+
+    <!-- Open Graph & Social Media Embeds -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paperocolui.github.io/waybacktodeci/admin.html">
+    <meta property="og:title" content="Staff | Wayback to Deci">
+    <meta property="og:description" content="Recreating the authentic, classic Decimation experience with the original Bukovka map. Join our Discord community!">
+    <meta property="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="boot.js"></script>
+</head>
+<body class="ad-body" data-admin>
+    <!-- opening animation (first page of a visit) -->
+    <div class="intro" aria-hidden="true">
+        <div class="intro-logo"><span>W</span><span>a</span><span>y</span><span>b</span><span>a</span><span>c</span><span>k</span> <b>to</b> <span>D</span><span>e</span><span>c</span><span>i</span></div>
+        <div class="intro-bar"><i></i></div>
+    </div>
+    <!-- curtain between pages, scroll line, pointer glow -->
+    <div class="curtain" aria-hidden="true"></div>
+    <div class="scroll-line" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+
+    <header class="topbar glass">
+        <a href="index.html" class="logo">Wayback <b>to</b> Deci</a>
+        <div class="bar-tools">
+            <a href="index.html" class="ad-site"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5"/></svg><span>Site</span></a>
+            <button class="ad-chip" id="ad-chip" type="button" hidden><i></i><span></span></button>
+        </div>
+    </header>
+
+    <div class="ad-bg"><div class="photo"></div><div class="veil"></div></div>
+
+    <main class="ad">
+        <!-- waiting -->
+        <section class="ad-view on" id="v-load"><div class="ad-spin"></div></section>
+
+        <!-- sign in -->
+        <section class="ad-view" id="v-login">
+            <form class="ad-card" id="f-login" novalidate>
+                <span class="ad-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+                <span class="badge"><span>Staff area</span></span>
+                <h1>Sign <em>in</em></h1>
+                <p class="ad-sub">Project managers only.</p>
+                <label class="ad-field" for="email">
+                        <input id="email" name="email" type="email" autocomplete="username" placeholder=" " required >
+                        <span>Email</span><i></i>
+                    </label>
+                <label class="ad-field" for="password">
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required >
+                        <span>Password</span><i></i><button type="button" class="ad-eye" data-eye="password" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+                    </label>
+                <p class="ad-msg" id="m-login" role="alert"></p>
+                <button class="ad-btn" type="submit"><span>Enter</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg><i class="ad-btn-spin"></i></button>
+                <button class="ad-link" type="button" id="b-forgot">Forgot the password?</button>
+            </form>
+        </section>
+
+        <!-- new password after the reset email -->
+        <section class="ad-view" id="v-recover">
+            <form class="ad-card" id="f-recover" novalidate>
+                <span class="ad-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+                <h1>New <em>password</em></h1>
+                <p class="ad-sub">Choose a new password for your account.</p>
+                <label class="ad-field" for="np1">
+                        <input id="np1" name="np1" type="password" autocomplete="new-password" placeholder=" " required minlength="8">
+                        <span>New password</span><i></i><button type="button" class="ad-eye" data-eye="np1" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+                    </label>
+                <label class="ad-field" for="np2">
+                        <input id="np2" name="np2" type="password" autocomplete="new-password" placeholder=" " required minlength="8">
+                        <span>Repeat it</span><i></i><button type="button" class="ad-eye" data-eye="np2" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+                    </label>
+                <p class="ad-msg" id="m-recover" role="alert"></p>
+                <button class="ad-btn" type="submit"><span>Save</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg><i class="ad-btn-spin"></i></button>
+            </form>
+        </section>
+
+        <!-- the staff area -->
+        <section class="ad-view" id="v-app">
+            <div class="ad-hello">
+                <span class="ad-avatar" id="h-avatar"></span>
+                <div class="ad-hello-text">
+                    <small>Welcome back</small>
+                    <h1 id="h-name"></h1>
+                    <span id="h-mail"></span>
+                </div>
+                <button class="ad-ghost" type="button" data-signout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h4A1.5 1.5 0 0 1 19.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 16l-4-4 4-4M6 12h9"/></svg><span>Sign out</span></button>
+            </div>
+
+            <nav class="ad-tabs" id="tabs">
+                <button type="button" data-tab="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg><span>Overview</span></button>
+                <button type="button" data-tab="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4l2.6-6.5 4.2 13 2.6-6.5h5.6"/></svg><span>Status</span></button>
+                <button type="button" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg><span>News</span></button>
+                <button type="button" data-tab="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Account</span></button>
+                <i class="ad-tab-line"></i>
+            </nav>
+
+            <!-- Overview -->
+            <div class="ad-panel on" data-panel="overview">
+                <div class="ad-grid">
+                    <div class="ad-box ad-ring-box">
+                        <h2>Map progress</h2>
+                        <div class="ad-ring">
+                            <svg viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="r-bg" cx="60" cy="60" r="50"/>
+                                <circle class="r-todo" cx="60" cy="60" r="50"/>
+                                <circle class="r-wip" cx="60" cy="60" r="50"/>
+                                <circle class="r-ready" cx="60" cy="60" r="50"/>
+                            </svg>
+                            <div class="ad-ring-mid"><b id="o-pct">0%</b><small>Ready</small></div>
+                        </div>
+                        <ul class="ad-legend">
+                            <li class="z-ready"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.9 2.9 5.6-6.2"/></svg><span>Ready</span><b id="o-ready">0</b></li>
+                            <li class="z-wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7.5V12l3 2"/><path d="M16.5 3.6l.4 2.2 2.2.4M20.4 7.9l-1.3 1.3"/></svg><span>Work in progress</span><b id="o-wip">0</b></li>
+                            <li class="z-todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 3.4"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg><span>Not started yet</span><b id="o-todo">0</b></li>
+                        </ul>
+                    </div>
+                    <div class="ad-box">
+                        <h2>At a glance</h2>
+                        <div class="ad-nums">
+                            <div><b id="o-zones">0</b><small>Zones</small></div>
+                            <div><b id="o-news">0</b><small>News published</small></div>
+                            <div><b id="o-drafts">0</b><small>Drafts</small></div>
+                        </div>
+                        <p class="ad-last">Last change to the map: <b id="o-last">—</b></p>
+                        <div class="ad-actions">
+                            <button class="ad-btn sm" type="button" data-go="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4l2.6-6.5 4.2 13 2.6-6.5h5.6"/></svg><span>Edit the status</span></button>
+                            <button class="ad-btn sm" type="button" data-new-post><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Write a news post</span></button>
+                            <a class="ad-ghost" href="status.html" target="_blank" rel="noopener"><svg class="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg><span>See the Status page</span></a>
+                        </div>
+                    </div>
+                    <div class="ad-box ad-wide">
+                        <h2>Latest news</h2>
+                        <ul class="ad-mini" id="o-latest"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="ad-panel" data-panel="status">
+                <div class="ad-tools">
+                    <label class="ad-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="z-search" type="search" placeholder="Search a zone" autocomplete="off"></label>
+                    <form class="ad-add" id="f-zone" novalidate>
+                        <input id="z-name" type="text" maxlength="120" placeholder="New zone name" autocomplete="off">
+                        <select id="z-state" aria-label="State">
+                            <option value="todo">Not started yet</option>
+                            <option value="wip">Work in progress</option>
+                            <option value="ready">Ready</option>
+                        </select>
+                        <button class="ad-btn sm" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button>
+                    </form>
+                </div>
+                <p class="ad-hint">Tap a zone to move, rename or delete it. On a computer you can also drag it into another column. Every change is saved at once.</p>
+                <div class="ad-switch" id="z-switch">
+                    <button type="button" data-col="ready" class="z-ready on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.9 2.9 5.6-6.2"/></svg><b>0</b></button>
+                    <button type="button" data-col="wip" class="z-wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7.5V12l3 2"/><path d="M16.5 3.6l.4 2.2 2.2.4M20.4 7.9l-1.3 1.3"/></svg><b>0</b></button>
+                    <button type="button" data-col="todo" class="z-todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 3.4"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg><b>0</b></button>
+                </div>
+                <div class="ad-cols" id="z-cols" data-show="ready">
+                    <section class="ad-col z-ready" data-col="ready"><header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.9 2.9 5.6-6.2"/></svg><h3>Ready</h3><b>0</b></header><ul></ul></section>
+                    <section class="ad-col z-wip" data-col="wip"><header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7.5V12l3 2"/><path d="M16.5 3.6l.4 2.2 2.2.4M20.4 7.9l-1.3 1.3"/></svg><h3>Work in progress</h3><b>0</b></header><ul></ul></section>
+                    <section class="ad-col z-todo" data-col="todo"><header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 3.4"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg><h3>Not started yet</h3><b>0</b></header><ul></ul></section>
+                </div>
+            </div>
+
+            <!-- News -->
+            <div class="ad-panel" data-panel="news">
+                <div class="ad-tools">
+                    <p class="ad-hint" style="margin:0">News is written in English and shown in every language of the site.</p>
+                    <button class="ad-btn sm" type="button" data-new-post><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New post</span></button>
+                </div>
+                <ul class="ad-posts" id="n-list"></ul>
+
+                <form class="ad-editor" id="f-news" novalidate hidden>
+                    <div class="ad-editor-head">
+                        <h2 id="n-heading">New post</h2>
+                        <button class="ad-icon" type="button" id="n-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                    </div>
+                    <div class="ad-row">
+                        <label class="ad-field grow" for="n-title"><input id="n-title" type="text" maxlength="200" placeholder=" " required><span>Title</span><i></i></label>
+                        <label class="ad-field" for="n-date"><input id="n-date" type="date" placeholder=" " required><span>Date</span><i></i></label>
+                    </div>
+                    <div class="ad-bar">
+                        <button type="button" data-md="h">Heading</button>
+                        <button type="button" data-md="b"><b>Bold</b></button>
+                        <button type="button" data-md="i"><em>Italic</em></button>
+                        <button type="button" data-md="l">List</button>
+                        <button type="button" data-md="a">Link</button>
+                        <span>You can paste a Discord announcement as it is.</span>
+                    </div>
+                    <div class="ad-split">
+                        <textarea id="n-body" placeholder="Write the news here…" spellcheck="true"></textarea>
+                        <div class="ad-preview"><small>Preview</small><div class="news-body news-rich" id="n-preview"></div></div>
+                    </div>
+                    <div class="ad-editor-foot">
+                        <label class="ad-toggle"><input id="n-pub" type="checkbox" checked><i></i><span>Published</span></label>
+                        <p class="ad-msg" id="m-news" role="alert"></p>
+                        <button class="ad-btn" type="submit"><span>Save</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg><i class="ad-btn-spin"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Account -->
+            <div class="ad-panel" data-panel="account">
+                <div class="ad-grid">
+                    <div class="ad-box">
+                        <h2>Your account</h2>
+                        <dl class="ad-facts">
+                            <div><dt>Name</dt><dd id="a-name">—</dd></div>
+                            <div><dt>Email</dt><dd id="a-mail">—</dd></div>
+                            <div><dt>Role</dt><dd>Project manager</dd></div>
+                            <div><dt>Last sign in</dt><dd id="a-last">—</dd></div>
+                            <div><dt>Account created</dt><dd id="a-since">—</dd></div>
+                        </dl>
+                        <div class="ad-actions">
+                            <button class="ad-ghost" type="button" data-signout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h4A1.5 1.5 0 0 1 19.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 16l-4-4 4-4M6 12h9"/></svg><span>Sign out</span></button>
+                            <button class="ad-ghost" type="button" data-signout="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h4A1.5 1.5 0 0 1 19.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 16l-4-4 4-4M6 12h9"/></svg><span>Sign out on every device</span></button>
+                        </div>
+                    </div>
+                    <form class="ad-box" id="f-pass" novalidate>
+                        <h2>Change password</h2>
+                        <label class="ad-field" for="cp1">
+                        <input id="cp1" name="cp1" type="password" autocomplete="new-password" placeholder=" " required minlength="8">
+                        <span>New password</span><i></i><button type="button" class="ad-eye" data-eye="cp1" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+                    </label>
+                        <label class="ad-field" for="cp2">
+                        <input id="cp2" name="cp2" type="password" autocomplete="new-password" placeholder=" " required minlength="8">
+                        <span>Repeat it</span><i></i><button type="button" class="ad-eye" data-eye="cp2" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+                    </label>
+                        <div class="ad-meter"><i id="cp-meter"></i></div>
+                        <p class="ad-msg" id="m-pass" role="alert"></p>
+                        <button class="ad-btn" type="submit"><span>Update password</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg><i class="ad-btn-spin"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- small confirmations -->
+    <div class="ad-toasts" id="toasts" aria-live="polite"></div>
+    <!-- "are you sure?" -->
+    <div class="ad-ask" id="ask" hidden>
+        <div class="ad-ask-box">
+            <span class="ad-lock warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></span>
+            <h2 id="ask-title">Delete?</h2>
+            <p id="ask-text"></p>
+            <div class="ad-actions">
+                <button class="ad-ghost" type="button" id="ask-no">Cancel</button>
+                <button class="ad-btn sm danger" type="button" id="ask-yes"><span>Delete</span></button>
+            </div>
+        </div>
+    </div>
+
+    <template id="t-icons">
+        <span data-i="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l2.9 2.9 5.6-6.2"/></svg></span><span data-i="wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7.5V12l3 2"/><path d="M16.5 3.6l.4 2.2 2.2.4M20.4 7.9l-1.3 1.3"/></svg></span><span data-i="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 3.4"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg></span>
+        <span data-i="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span data-i="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></span><span data-i="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    <script src="fx.js"></script>
+</body>
+</html>

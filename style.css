@@ -1506,3 +1506,17 @@ html.menu-open .scroll-line { opacity: 0; }
 .zone-count { gap: 8px; flex-shrink: 0; }
 .zone-count b { line-height: 0.95; padding-inline-end: 0.06em; }
 .zone-count small { white-space: nowrap; }
+
+/* =====================================================================
+   News coming from the database + small staff link in the footer
+   ===================================================================== */
+.news-rich ol { list-style: none; margin: 10px 0 0; counter-reset: item; }
+.news-rich ol li { counter-increment: item; padding-inline-start: 30px; }
+.news-rich ol li::before { content: counter(item) "."; width: auto; height: auto; top: 0; inset-inline-start: 0; background: none; font-family: var(--display); font-style: italic; font-weight: 800; color: var(--accent); }
+.news-rich code { font-family: var(--mono); font-size: 0.9em; padding: 1px 6px; background: var(--accent-soft); }
+.news-rich > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.news-rich > p:last-child:not(:first-child) { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.news-rich h3 + p, .news-rich ul + p, .news-rich ol + p { margin-top: 14px; }
+.foot-staff { display: inline-flex; align-items: center; gap: 6px; opacity: 0.7; }
+.foot-staff svg { width: 13px; height: 13px; }
+.progress-legend b { font-weight: 400; }

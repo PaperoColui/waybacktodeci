@@ -101,15 +101,19 @@
         /* ---------- 0 → 40% ---------- */
         function countUp(el) {
             if (!el || calm) return;
-            var end = parseInt(el.textContent, 10);
+            var end = parseInt(el.getAttribute('data-final') || el.textContent, 10);
             if (!end) return;
             var unit = el.textContent.replace(/[0-9\s]/g, '');
             var t0 = null;
             function step(t) {
                 if (!t0) t0 = t;
                 var k = Math.min((t - t0) / 1500, 1);
+                var live = parseInt(el.getAttribute('data-final') || '', 10);
+                if (live) end = live;
                 el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + unit;
                 if (k < 1) requestAnimationFrame(step);
+                /* fresh numbers may have arrived from the database meanwhile */
+                else if (el.getAttribute('data-final')) el.textContent = el.getAttribute('data-final');
             }
             el.textContent = '0' + unit;
             requestAnimationFrame(step);
