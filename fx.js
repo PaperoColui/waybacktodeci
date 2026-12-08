@@ -34,10 +34,10 @@
 
         /* ---------- embers over the photo ---------- */
         if (!calm) {
-            [].forEach.call(document.querySelectorAll('.hero, .page-top'), function (box) {
+            [].forEach.call(document.querySelectorAll('.hero, .page-top, .nav-overlay'), function (box) {
                 var wrap = document.createElement('div');
                 wrap.className = 'embers';
-                var count = box.classList.contains('hero') ? 22 : 9;
+                var count = box.classList.contains('hero') ? 22 : box.classList.contains('nav-overlay') ? 16 : 9;
                 for (var i = 0; i < count; i++) {
                     var e = document.createElement('i');
                     e.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
@@ -61,7 +61,9 @@
             ['.req-list li', 'rv-side'],
             ['.owner-row .person', 'rv-pop'],
             ['.news-rich h3', 'rv-side'],
-            ['.pager a', ''],
+            ['.tally a', 'rv-pop'],
+            ['.zones li', 'rv-pop', 0.28, 40],
+            ['.foot-icons .fi', 'rv-pop', 0.5, 12],
             ['.marquee', '']
         ];
         var items = [];
@@ -71,7 +73,7 @@
                 while ((sib = sib.previousElementSibling)) idx++;
                 el.classList.add('rv');
                 if (g[1]) el.classList.add(g[1]);
-                el.style.setProperty('--s', Math.min(idx, 7));
+                el.style.setProperty('--s', (Math.min(idx, g[3] || 7) * (g[2] || 1)).toFixed(2));
                 items.push(el);
             });
         });
@@ -88,6 +90,7 @@
                     io.unobserve(en.target);
                     show(en.target);
                     if (en.target.classList.contains('progress')) countUp(en.target.querySelector('.progress-head b'));
+                    [].forEach.call(en.target.querySelectorAll('[data-count]'), countUp);
                 });
             }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
             /* wait for the opening animation before starting to watch */
@@ -100,14 +103,15 @@
             if (!el || calm) return;
             var end = parseInt(el.textContent, 10);
             if (!end) return;
+            var unit = el.textContent.replace(/[0-9\s]/g, '');
             var t0 = null;
             function step(t) {
                 if (!t0) t0 = t;
                 var k = Math.min((t - t0) / 1500, 1);
-                el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + '%';
+                el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + unit;
                 if (k < 1) requestAnimationFrame(step);
             }
-            el.textContent = '0%';
+            el.textContent = '0' + unit;
             requestAnimationFrame(step);
         }
 

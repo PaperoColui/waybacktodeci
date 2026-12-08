@@ -45,26 +45,38 @@
     <!-- Top bar -->
     <header class="topbar glass">
         <a href="index.html" class="logo">Wayback <b>to</b> Deci</a>
-        <ul class="links">
-            <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
-            <li><a href="community.html" data-i18n="nav_community">Community &amp; Listings</a></li>
-            <li><a href="building-team.html" data-i18n="nav_building">Joining Building Team</a></li>
-            <li><a href="news.html" aria-current="page" data-i18n="nav_news">Latest News &amp; Updates</a></li>
-        </ul>
-        <div class="lang">
-            <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language" data-i18n-aria="lang"></button>
-            <ul class="lang-menu" role="menu"></ul>
+        <div class="bar-tools">
+            <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span></button>
+            <div class="lang">
+                <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language" data-i18n-aria="lang"></button>
+                <ul class="lang-menu" role="menu"></ul>
+            </div>
         </div>
     </header>
 
-    <!-- Bottom tab bar (phones and tablets) -->
-    <nav class="tabbar glass">
-        <a href="index.html" aria-label="Home" data-i18n-aria="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg></a>
-        <a href="about.html" aria-label="About Us" data-i18n-aria="nav_about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></a>
-        <a href="community.html" aria-label="Social Media &amp; Community Listings" data-i18n-aria="page_community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.3" cy="9" r="2.6"/><path d="M17.6 14.2c2.5.3 4 2.2 4 5"/></svg></a>
-        <a href="building-team.html" aria-label="Joining Building Team" data-i18n-aria="nav_building"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg></a>
-        <a href="news.html" aria-current="page" aria-label="Latest News &amp; Updates" data-i18n-aria="nav_news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg></a>
-    </nav>
+    <!-- Full-screen menu with all the sections -->
+    <div class="nav-overlay" id="site-menu" aria-hidden="true">
+        <div class="photo"></div>
+        <div class="veil"></div>
+        <div class="no-word" aria-hidden="true">Menu</div>
+        <nav class="no-links">
+            <a href="index.html" style="--n:0"><span class="no-line"><span class="no-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span data-i18n="home">Home</span><i class="no-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></i></span></span></a>
+            <a href="about.html" style="--n:1"><span class="no-line"><span class="no-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg><span data-i18n="nav_about">About Us</span><i class="no-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></i></span></span></a>
+            <a href="status.html" style="--n:2"><span class="no-line"><span class="no-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4l2.6-6.5 4.2 13 2.6-6.5h5.6"/></svg><span data-i18n="nav_status">Status</span><i class="no-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></i></span></span></a>
+            <a href="news.html" aria-current="page" style="--n:3"><span class="no-line"><span class="no-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg><span data-i18n="nav_news">Latest News &amp; Updates</span><i class="no-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></i></span></span></a>
+            <a href="community.html" style="--n:4"><span class="no-line"><span class="no-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.3" cy="9" r="2.6"/><path d="M17.6 14.2c2.5.3 4 2.2 4 5"/></svg><span data-i18n="page_community">Social Media &amp; Community Listings</span><i class="no-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></i></span></span></a>
+            <a href="building-team.html" style="--n:5"><span class="no-line"><span class="no-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg><span data-i18n="nav_building">Joining Building Team</span><i class="no-arrow"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></i></span></span></a>
+        </nav>
+        <div class="no-foot">
+            <div class="no-social">
+                <a href="https://discord.gg/eGAmnQsYCA" target="_blank" rel="noopener" class="fi b-discord" aria-label="Discord" title="Discord" style="--n:0"><span class="bi"><i class="fa-brands fa-discord"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.7v-3.7h-3A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg></span></a>
+                <a href="https://www.tiktok.com/@paperodepaperi" target="_blank" rel="noopener" class="fi b-tiktok" aria-label="TikTok" title="TikTok" style="--n:1"><span class="bi"><i class="fa-brands fa-tiktok"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l10-2v12"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></svg></span></a>
+                <a href="https://www.youtube.com/@WaybacktoDeci" target="_blank" rel="noopener" class="fi b-youtube" aria-label="YouTube" title="YouTube" style="--n:2"><span class="bi"><i class="fa-brands fa-youtube"></i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.2a1 1 0 0 1 1.5-.86l10.2 6.8a1 1 0 0 1 0 1.72l-10.2 6.8a1 1 0 0 1-1.5-.86z"/></svg></span></a>
+                <a href="https://www.instagram.com/waybacktodeci" target="_blank" rel="noopener" class="fi b-instagram" aria-label="Instagram" title="Instagram" style="--n:3"><span class="bi"><i class="fa-brands fa-instagram"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h3l1.6-2.5h5.800L16.5 8h3A1.5 1.5 0 0 1 21 9.500v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.500v-8A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span></a>
+            </div>
+            <a href="https://discord.gg/eGAmnQsYCA" target="_blank" rel="noopener" class="btn-discord no-cta"><span class="bi"><i class="fa-brands fa-discord"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.7v-3.7h-3A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg></span><span data-i18n="cta">Join Official Discord</span></a>
+        </div>
+    </div>
 
     <main>
         <div class="page-top">
@@ -140,18 +152,41 @@ If you are interested contact me via DMs or via <a href="https://forms.gle/pPYbd
 Please check that and vote what you prefer! <a href="https://discord.gg/eGAmnQsYCA" target="_blank" rel="noopener">Requiem - Decimation | v2.5</a> We will continue working on this project regardless of the result of the survey.</div>
             </div>
 
-            <div class="pager">
-                <a href="building-team.html" class="glass"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5"/></svg><span><small data-i18n="prev">Previous</small><b data-i18n="nav_building">Joining Building Team</b></span></a>
-                <a href="index.html" class="glass next"><span><small data-i18n="next">Next</small><b data-i18n="home">Home</b></span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg></a>
-            </div>
         </div>
     </main>
 
-    <footer data-i18n="disc">
-        This is an independent community project and is not affiliated with BoehMod, Mojang, or Microsoft. We are only using the Decimation mod for the server.
+    <footer>
+        <a href="index.html" class="foot-logo">Wayback <b>to</b> Deci</a>
+        <!-- all the sections -->
+        <nav class="foot-links">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="about.html" data-i18n="nav_about">About Us</a>
+            <a href="status.html" data-i18n="nav_status">Status</a>
+            <a href="news.html" data-i18n="nav_news">Latest News &amp; Updates</a>
+            <a href="community.html" data-i18n="page_community">Social Media &amp; Community Listings</a>
+            <a href="building-team.html" data-i18n="nav_building">Joining Building Team</a>
+        </nav>
+        <!-- social media and listings: logos only -->
+        <div class="foot-icons">
+            <a href="https://discord.gg/eGAmnQsYCA" target="_blank" rel="noopener" class="fi b-discord" aria-label="Discord" title="Discord"><span class="bi"><i class="fa-brands fa-discord"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.7v-3.7h-3A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg></span></a>
+            <a href="https://www.tiktok.com/@paperodepaperi" target="_blank" rel="noopener" class="fi b-tiktok" aria-label="TikTok" title="TikTok"><span class="bi"><i class="fa-brands fa-tiktok"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l10-2v12"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/></svg></span></a>
+            <a href="https://www.youtube.com/@WaybacktoDeci" target="_blank" rel="noopener" class="fi b-youtube" aria-label="YouTube" title="YouTube"><span class="bi"><i class="fa-brands fa-youtube"></i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.2a1 1 0 0 1 1.5-.86l10.2 6.8a1 1 0 0 1 0 1.72l-10.2 6.8a1 1 0 0 1-1.5-.86z"/></svg></span></a>
+            <a href="https://www.instagram.com/waybacktodeci" target="_blank" rel="noopener" class="fi b-instagram" aria-label="Instagram" title="Instagram"><span class="bi"><i class="fa-brands fa-instagram"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h3l1.6-2.5h5.800L16.5 8h3A1.5 1.5 0 0 1 21 9.500v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.500v-8A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span></a>
+            <i class="fi-sep"></i>
+            <a href="https://discord.me/wtdeci" target="_blank" rel="noopener" class="fi" aria-label="Discord.me" title="Discord.me"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.7v-3.7h-3A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg><img src="https://www.google.com/s2/favicons?domain=discord.me&amp;sz=64" alt="" width="32" height="32" loading="lazy" onload="this.parentNode.classList.add('fav')" onerror="this.remove()"></span></a>
+            <a href="https://www.planetminecraft.com/server/wayback-to-deci-decimation-minecraft-server/" target="_blank" rel="noopener" class="fi" aria-label="Planet Minecraft" title="Planet Minecraft"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><img src="https://www.google.com/s2/favicons?domain=planetminecraft.com&amp;sz=64" alt="" width="32" height="32" loading="lazy" onload="this.parentNode.classList.add('fav')" onerror="this.remove()"></span></a>
+            <a href="https://minecraftservers.org/server/693060" target="_blank" rel="noopener" class="fi" aria-label="MinecraftServers.org" title="MinecraftServers.org"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><path d="M7 7.2h.01M7 16.8h.01M11 7.2h6M11 16.8h6"/></svg><img src="https://www.google.com/s2/favicons?domain=minecraftservers.org&amp;sz=64" alt="" width="32" height="32" loading="lazy" onload="this.parentNode.classList.add('fav')" onerror="this.remove()"></span></a>
+            <a href="https://www.minecraftiplist.com/server-tags/Waybacktodeci" target="_blank" rel="noopener" class="fi" aria-label="Minecraft IP List" title="Minecraft IP List"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></svg><img src="https://www.google.com/s2/favicons?domain=minecraftiplist.com&amp;sz=64" alt="" width="32" height="32" loading="lazy" onload="this.parentNode.classList.add('fav')" onerror="this.remove()"></span></a>
+            <a href="https://discordbotlist.com/servers/wayback-to-deci-decimation-server" target="_blank" rel="noopener" class="fi" aria-label="Discord Bot List" title="Discord Bot List"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11.5" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.1"/><path d="M9.3 12.6v1.6M14.7 12.6v1.6M9.5 16.6h5"/><path d="M2.5 12.5v3M21.5 12.5v3"/></svg><img src="https://www.google.com/s2/favicons?domain=discordbotlist.com&amp;sz=64" alt="" width="32" height="32" loading="lazy" onload="this.parentNode.classList.add('fav')" onerror="this.remove()"></span></a>
+            <a href="https://discords.com/servers/1540712073472905288" target="_blank" rel="noopener" class="fi" aria-label="Discords.com" title="Discords.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4h10A1.5 1.5 0 0 1 15 5.5v6a1.5 1.5 0 0 1-1.5 1.5H8l-3 2.6V13H3.5A1.5 1.5 0 0 1 2 11.5v-6A1.5 1.5 0 0 1 3.5 4z"/><path d="M18 9h2.5A1.5 1.5 0 0 1 22 10.5v6a1.5 1.5 0 0 1-1.5 1.5H19v2.6L16 18h-4.5"/></svg><img src="https://www.google.com/s2/favicons?domain=discords.com&amp;sz=64" alt="" width="32" height="32" loading="lazy" onload="this.parentNode.classList.add('fav')" onerror="this.remove()"></span></a>
+        </div>
+        <p class="foot-note" data-i18n="disc">This is an independent community project and is not affiliated with BoehMod, Mojang, or Microsoft. We are only using the Decimation mod for the server.</p>
     </footer>
 
     <script src="script.js"></script>
     <script src="fx.js"></script>
+    <!-- real brand logos (Discord, TikTok, YouTube, Instagram) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/brands.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/fontawesome.min.js"></script>
 </body>
 </html>

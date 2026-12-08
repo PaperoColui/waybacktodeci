@@ -95,7 +95,13 @@
   "n3_li3": "Il ritorno di alcune cose delle vecchie versioni di Decimation, come il contatore delle munizioni sul braccio sinistro, le info dello stereo della radio e molto altro. Puoi lasciare qualsiasi suggerimento in {sugg}.",
   "n3_h4": "Social media",
   "n3_p4": "Abbiamo aperto i nostri canali social su TikTok, YouTube e Instagram; li troverai presto sul nostro sito (trovi anche le nostre schede su Discord.me, Planet Minecraft, MinecraftServers.org, Minecraft IP List, Discord Bot List e Discords.com) oppure semplicemente cercandoli sulle piattaforme.",
-  "n3_p5": "Se hai domande, non esitare a farle in {ask}"
+  "n3_p5": "Se hai domande, non esitare a farle in {ask}",
+  "nav_status": "Status",
+  "st_wip": "Work in Progress",
+  "st_ready": "Pronte",
+  "st_todo": "Non ancora iniziate",
+  "st_todo_note": "(include modifiche minori o minime, modifiche massicce e costruzioni da zero)",
+  "st_map": "Mappa: Builds/Zones/Turfs"
  },
  "fr": {
   "nav_about": "À propos",
@@ -145,7 +151,13 @@
   "n3_li3": "Le retour de certains éléments des anciennes versions de Decimation, comme le compteur de munitions sur le bras gauche, les infos de la radio stéréo et bien d'autres. Tu peux proposer tes suggestions dans {sugg}.",
   "n3_h4": "Réseaux sociaux",
   "n3_p4": "Nous avons ouvert nos comptes sur TikTok, YouTube et Instagram ; tu les trouveras bientôt sur notre site (tu peux aussi retrouver nos fiches sur Discord.me, Planet Minecraft, MinecraftServers.org, Minecraft IP List, Discord Bot List et Discords.com) ou simplement en les cherchant sur les plateformes.",
-  "n3_p5": "Si tu as des questions, n'hésite pas à les poser dans {ask}"
+  "n3_p5": "Si tu as des questions, n'hésite pas à les poser dans {ask}",
+  "nav_status": "Statut",
+  "st_wip": "En cours",
+  "st_ready": "Prêt",
+  "st_todo": "Pas encore commencé",
+  "st_todo_note": "(comprend les changements mineurs ou très légers, les changements massifs et les constructions à partir de zéro)",
+  "st_map": "Map : Builds/Zones/Turfs"
  },
  "de": {
   "nav_about": "Über uns",
@@ -195,7 +207,13 @@
   "n3_li3": "Die Rückkehr einiger Dinge aus älteren Decimation-Versionen, wie der Munitionszähler am linken Arm, die Stereo-Radio-Infos und vieles mehr. Vorschläge kannst du in {sugg} machen.",
   "n3_h4": "Social Media",
   "n3_p4": "Wir haben unsere Social-Media-Kanäle auf TikTok, YouTube und Instagram eröffnet; du findest sie bald auf unserer Website (unsere Einträge findest du außerdem auf Discord.me, Planet Minecraft, MinecraftServers.org, Minecraft IP List, Discord Bot List und Discords.com) oder indem du einfach auf den Plattformen danach suchst.",
-  "n3_p5": "Wenn du Fragen hast, stell sie gern in {ask}"
+  "n3_p5": "Wenn du Fragen hast, stell sie gern in {ask}",
+  "nav_status": "Status",
+  "st_wip": "In Arbeit",
+  "st_ready": "Fertig",
+  "st_todo": "Noch nicht begonnen",
+  "st_todo_note": "(umfasst kleine bis minimale Änderungen, massive Änderungen und komplette Neubauten)",
+  "st_map": "Map: Builds/Zones/Turfs"
  },
  "pt": {
   "nav_about": "Sobre nós",
@@ -245,7 +263,13 @@
   "n3_li3": "A volta de algumas coisas de versões antigas do Decimation, como o contador de munição no braço esquerdo, as informações do rádio estéreo e muito mais. Você pode deixar qualquer sugestão em {sugg}.",
   "n3_h4": "Redes sociais",
   "n3_p4": "Abrimos nossos canais no TikTok, YouTube e Instagram; em breve você vai encontrá-los no nosso site (você também encontra nossas páginas no Discord.me, Planet Minecraft, MinecraftServers.org, Minecraft IP List, Discord Bot List e Discords.com) ou simplesmente pesquisando nas plataformas.",
-  "n3_p5": "Se tiver alguma dúvida, não hesite em perguntar em {ask}"
+  "n3_p5": "Se tiver alguma dúvida, não hesite em perguntar em {ask}",
+  "nav_status": "Status",
+  "st_wip": "Em andamento",
+  "st_ready": "Pronto",
+  "st_todo": "Ainda não iniciado",
+  "st_todo_note": "(inclui mudanças pequenas ou mínimas, mudanças enormes e construções do zero)",
+  "st_map": "Mapa: Builds/Zones/Turfs"
  },
  "ru": {
   "nav_about": "О нас",
@@ -295,7 +319,13 @@
   "n3_li3": "Возвращение некоторых вещей из старых версий Decimation: счётчик патронов на левой руке, информация на радио и многое другое. Любые предложения можно оставлять в {sugg}.",
   "n3_h4": "Соцсети",
   "n3_p4": "Мы открыли свои каналы в TikTok, YouTube и Instagram; скоро они появятся на нашем сайте (нас также можно найти на Discord.me, Planet Minecraft, MinecraftServers.org, Minecraft IP List, Discord Bot List и Discords.com), либо просто найди их поиском на самих платформах.",
-  "n3_p5": "Если есть вопросы, смело задавай их в {ask}"
+  "n3_p5": "Если есть вопросы, смело задавай их в {ask}",
+  "nav_status": "Статус",
+  "st_wip": "В работе",
+  "st_ready": "Готово",
+  "st_todo": "Ещё не начато",
+  "st_todo_note": "(включая мелкие и совсем небольшие правки, масштабные изменения и строительство с нуля)",
+  "st_map": "Карта: Builds/Zones/Turfs"
  },
  "es": {
   "nav_about": "Sobre nosotros",
@@ -345,7 +375,13 @@
   "n3_li3": "El regreso de algunas cosas de versiones antiguas de Decimation, como el contador de munición en el brazo izquierdo, la información de la radio estéreo y muchas más. Puedes dejar cualquier sugerencia en {sugg}.",
   "n3_h4": "Redes sociales",
   "n3_p4": "Hemos abierto nuestros canales en TikTok, YouTube e Instagram; pronto los encontrarás en nuestra web (también puedes encontrar nuestras fichas en Discord.me, Planet Minecraft, MinecraftServers.org, Minecraft IP List, Discord Bot List y Discords.com) o simplemente buscándolos en las plataformas.",
-  "n3_p5": "Si tienes alguna pregunta, no dudes en hacerla en {ask}"
+  "n3_p5": "Si tienes alguna pregunta, no dudes en hacerla en {ask}",
+  "nav_status": "Estado",
+  "st_wip": "En progreso",
+  "st_ready": "Listo",
+  "st_todo": "Aún no empezado",
+  "st_todo_note": "(incluye cambios menores o muy pequeños, cambios masivos y construcciones desde cero)",
+  "st_map": "Mapa: Builds/Zones/Turfs"
  },
  "ar": {
   "nav_about": "من نحن",
@@ -395,7 +431,13 @@
   "n3_li3": "عودة بعض الأشياء من إصدارات Decimation القديمة، مثل عدّاد الذخيرة على الذراع اليسرى ومعلومات الراديو وغيرها الكثير. يمكنك تقديم أي اقتراح في {sugg}.",
   "n3_h4": "وسائل التواصل الاجتماعي",
   "n3_p4": "افتتحنا قنواتنا على TikTok و YouTube و Instagram، وستجدها قريبًا على موقعنا (يمكنك أيضًا العثور على صفحاتنا في Discord.me و Planet Minecraft و MinecraftServers.org و Minecraft IP List و Discord Bot List و Discords.com) أو بالبحث عنها مباشرة على المنصات.",
-  "n3_p5": "إن كانت لديك أي أسئلة، فلا تتردد في طرحها في {ask}"
+  "n3_p5": "إن كانت لديك أي أسئلة، فلا تتردد في طرحها في {ask}",
+  "nav_status": "الحالة",
+  "st_wip": "قيد العمل",
+  "st_ready": "جاهز",
+  "st_todo": "لم يبدأ بعد",
+  "st_todo_note": "(يشمل التغييرات البسيطة أو الطفيفة جدًا، والتغييرات الكبيرة، والبناء من الصفر)",
+  "st_map": "الخريطة: Builds/Zones/Turfs"
  },
  "ja": {
   "nav_about": "私たちについて",
@@ -445,7 +487,13 @@
   "n3_li3": "昔のDecimationバージョンにあった要素の復活。左腕の残弾カウンターやラジオの情報表示などです。提案は {sugg} でいつでも受け付けています。",
   "n3_h4": "ソーシャルメディア",
   "n3_p4": "TikTok、YouTube、Instagramにソーシャルメディアのチャンネルを開設しました。近いうちに公式サイトにも掲載します（Discord.me、Planet Minecraft、MinecraftServers.org、Minecraft IP List、Discord Bot List、Discords.comにも掲載されています）。各プラットフォームで検索しても見つかります。",
-  "n3_p5": "質問があれば、遠慮なく {ask} で聞いてください"
+  "n3_p5": "質問があれば、遠慮なく {ask} で聞いてください",
+  "nav_status": "ステータス",
+  "st_wip": "作業中",
+  "st_ready": "完成",
+  "st_todo": "未着手",
+  "st_todo_note": "（小さな変更やごくわずかな変更、大規模な変更、ゼロからの建築を含みます）",
+  "st_map": "マップ：Builds/Zones/Turfs"
  },
  "zh": {
   "nav_about": "关于我们",
@@ -495,7 +543,13 @@
   "n3_li3": "旧版 Decimation 中一些内容的回归，例如左臂上的弹药计数器、收音机的信息显示等等。欢迎在 {sugg} 提出任何建议。",
   "n3_h4": "社交媒体",
   "n3_p4": "我们已在 TikTok、YouTube 和 Instagram 开设了社交媒体账号；很快就能在我们的网站上找到它们（你也可以在 Discord.me、Planet Minecraft、MinecraftServers.org、Minecraft IP List、Discord Bot List 和 Discords.com 上找到我们的页面），或者直接在各平台上搜索。",
-  "n3_p5": "如果你有任何问题，欢迎在 {ask} 提问"
+  "n3_p5": "如果你有任何问题，欢迎在 {ask} 提问",
+  "nav_status": "状态",
+  "st_wip": "进行中",
+  "st_ready": "已完成",
+  "st_todo": "尚未开始",
+  "st_todo_note": "（包括细微或极小的改动、大规模改动以及从零开始的建造）",
+  "st_map": "地图：Builds/Zones/Turfs"
  }
 };
 
@@ -576,6 +630,31 @@
     });
     document.addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+    /* ---------- full-screen menu with the sections ---------- */
+    var mbtn = document.querySelector('.menu-btn');
+    var overlay = document.querySelector('.nav-overlay');
+    if (mbtn && overlay) {
+        var root = document.documentElement;
+        var setMenu = function (open) {
+            root.classList.toggle('menu-open', open);
+            mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+        };
+        mbtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            close();
+            setMenu(!root.classList.contains('menu-open'));
+        });
+        overlay.addEventListener('click', function (e) {
+            var a = e.target.closest('a');
+            /* a click on the section you are already in just closes the menu */
+            if (a && a.getAttribute('aria-current') === 'page') { e.preventDefault(); setMenu(false); }
+            else if (!a) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+        window.addEventListener('pageshow', function (e) { if (e.persisted) setMenu(false); });
+    }
 
     apply(initial());
 })();
