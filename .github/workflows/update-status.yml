@@ -1,0 +1,43 @@
+# Copies the live status and news from the database into the pages, so that
+# Google and AI assistants (which do not run the page's scripts) read the
+# real numbers. Runs by itself every hour; it can also be started by hand
+# from the "Actions" tab with the "Run workflow" button.
+name: Update status and news in the pages
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'status.json'
+      - 'llms.txt'
+      - 'sitemap.xml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-status
+  cancel-in-progress: false
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the current data into the pages
+        run: node tools/bake.mjs
+      - name: Save the pages if something changed
+        run: |
+          git config user.name "wayback-status-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Update status and news from the database"
+            git push
+          fi
