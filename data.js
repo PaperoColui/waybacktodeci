@@ -94,6 +94,11 @@ window.WBTD = (function () {
         return { by: by, total: total, pct: pct };
     }
 
+    /* most recent change among the zones, as an ISO date-time ('' if unknown) */
+    function lastUpdate(zones) {
+        return zones.reduce(function (m, z) { return z.updated_at && z.updated_at > m ? z.updated_at : m; }, '');
+    }
+
     function setNum(el, text) {
         if (!el) return;
         el.setAttribute('data-final', text);   /* the count-up animation ends on this */
@@ -122,6 +127,8 @@ window.WBTD = (function () {
             var seg = one('.seg .s-' + k);
             if (seg) { seg.style.flex = n; seg.style.display = n ? '' : 'none'; seg.querySelector('em').textContent = p; }
         });
+        var stamp = one('.status-updated time'), last = lastUpdate(zones);
+        if (stamp && last) { stamp.textContent = fmtDate(last); stamp.setAttribute('datetime', last); }
         /* Home page bar */
         var bar = one('.progress .bar');
         if (bar) {
@@ -174,7 +181,7 @@ window.WBTD = (function () {
 
     function start() {
         if (one('.zone-card') || one('.progress .bar')) {
-            live('zones', 'wbtd_zones?select=name,status&order=position.asc,id.asc', applyStatus);
+            live('zones', 'wbtd_zones?select=name,status,updated_at&order=position.asc,id.asc', applyStatus);
         }
         if (document.getElementById('news-list') || one('.latest')) {
             live('news', 'wbtd_news?select=id,date,title,body&published=is.true&order=date.desc,id.desc', applyNews);
@@ -182,5 +189,5 @@ window.WBTD = (function () {
     }
     if (!document.body.hasAttribute('data-admin')) start();
 
-    return { URL: URL, KEY: KEY, STATES: STATES, esc: esc, render: render, fmtDate: fmtDate, stats: stats };
+    return { URL: URL, KEY: KEY, GUILD: GUILD, STATES: STATES, esc: esc, render: render, fmtDate: fmtDate, stats: stats, lastUpdate: lastUpdate, newsCard: newsCard };
 })();

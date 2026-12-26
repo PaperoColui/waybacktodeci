@@ -83,7 +83,8 @@
   "st_ready": "Pronte",
   "st_todo": "Non ancora iniziate",
   "st_todo_note": "(include modifiche minori o minime, modifiche massicce e costruzioni da zero)",
-  "st_map": "Mappa: Builds/Zones/Turfs"
+  "st_map": "Mappa: Builds/Zones/Turfs",
+  "st_updated": "Ultimo aggiornamento"
  },
  "fr": {
   "nav_about": "À propos",
@@ -121,7 +122,8 @@
   "st_ready": "Prêt",
   "st_todo": "Pas encore commencé",
   "st_todo_note": "(comprend les changements mineurs ou très légers, les changements massifs et les constructions à partir de zéro)",
-  "st_map": "Map : Builds/Zones/Turfs"
+  "st_map": "Map : Builds/Zones/Turfs",
+  "st_updated": "Dernière mise à jour"
  },
  "de": {
   "nav_about": "Über uns",
@@ -159,7 +161,8 @@
   "st_ready": "Fertig",
   "st_todo": "Noch nicht begonnen",
   "st_todo_note": "(umfasst kleine bis minimale Änderungen, massive Änderungen und komplette Neubauten)",
-  "st_map": "Map: Builds/Zones/Turfs"
+  "st_map": "Map: Builds/Zones/Turfs",
+  "st_updated": "Letztes Update"
  },
  "pt": {
   "nav_about": "Sobre nós",
@@ -197,7 +200,8 @@
   "st_ready": "Pronto",
   "st_todo": "Ainda não iniciado",
   "st_todo_note": "(inclui mudanças pequenas ou mínimas, mudanças enormes e construções do zero)",
-  "st_map": "Mapa: Builds/Zones/Turfs"
+  "st_map": "Mapa: Builds/Zones/Turfs",
+  "st_updated": "Última atualização"
  },
  "ru": {
   "nav_about": "О нас",
@@ -235,7 +239,8 @@
   "st_ready": "Готово",
   "st_todo": "Ещё не начато",
   "st_todo_note": "(включая мелкие и совсем небольшие правки, масштабные изменения и строительство с нуля)",
-  "st_map": "Карта: Builds/Zones/Turfs"
+  "st_map": "Карта: Builds/Zones/Turfs",
+  "st_updated": "Последнее обновление"
  },
  "es": {
   "nav_about": "Sobre nosotros",
@@ -273,7 +278,8 @@
   "st_ready": "Listo",
   "st_todo": "Aún no empezado",
   "st_todo_note": "(incluye cambios menores o muy pequeños, cambios masivos y construcciones desde cero)",
-  "st_map": "Mapa: Builds/Zones/Turfs"
+  "st_map": "Mapa: Builds/Zones/Turfs",
+  "st_updated": "Última actualización"
  },
  "ar": {
   "nav_about": "من نحن",
@@ -311,7 +317,8 @@
   "st_ready": "جاهز",
   "st_todo": "لم يبدأ بعد",
   "st_todo_note": "(يشمل التغييرات البسيطة أو الطفيفة جدًا، والتغييرات الكبيرة، والبناء من الصفر)",
-  "st_map": "الخريطة: Builds/Zones/Turfs"
+  "st_map": "الخريطة: Builds/Zones/Turfs",
+  "st_updated": "آخر تحديث"
  },
  "ja": {
   "nav_about": "私たちについて",
@@ -349,7 +356,8 @@
   "st_ready": "完成",
   "st_todo": "未着手",
   "st_todo_note": "（小さな変更やごくわずかな変更、大規模な変更、ゼロからの建築を含みます）",
-  "st_map": "マップ：Builds/Zones/Turfs"
+  "st_map": "マップ：Builds/Zones/Turfs",
+  "st_updated": "最終更新"
  },
  "zh": {
   "nav_about": "关于我们",
@@ -387,7 +395,8 @@
   "st_ready": "已完成",
   "st_todo": "尚未开始",
   "st_todo_note": "（包括细微或极小的改动、大规模改动以及从零开始的建造）",
-  "st_map": "地图：Builds/Zones/Turfs"
+  "st_map": "地图：Builds/Zones/Turfs",
+  "st_updated": "最近更新"
  }
 };
 

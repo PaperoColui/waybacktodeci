@@ -41,8 +41,8 @@
     }
     </script>
 
-    <link rel="stylesheet" href="style.css?v=10">
-    <script src="boot.js?v=10"></script>
+    <link rel="stylesheet" href="style.css?v=13">
+    <script src="boot.js?v=13"></script>
 </head>
 <body>
     <!-- opening animation (first page of a visit) -->
@@ -115,17 +115,17 @@
         <div class="container home-below">
             <!-- Bukovka rebuild progress (figures from the 30/11/2026 news) -->
             <a href="status.html" class="progress glass" aria-label="Status">
-                <span class="progress-head"><span>Bukovka — <span data-i18n="st_map">Map Builds/Zones/Turfs</span></span><b>41%</b></span>
-                <span class="bar"><i class="wip" style="width:67%"></i><i class="done" style="width:41%"></i></span>
-                <span class="progress-legend"><span><i class="k done"></i><span data-i18n="st_ready">Ready</span> <b class="pv-ready">41%</b></span><span><i class="k wip"></i><span data-i18n="st_wip">Work in Progress</span> <b class="pv-wip">26%</b></span></span>
+                <span class="progress-head"><span>Bukovka — <span data-i18n="st_map">Map Builds/Zones/Turfs</span></span><b><!--s:home-pct-->41%<!--/s:home-pct--></b></span>
+                <!--s:home-bar--><span class="bar"><i class="wip" style="width:67%"></i><i class="done" style="width:41%"></i></span><!--/s:home-bar-->
+                <span class="progress-legend"><span><i class="k done"></i><span data-i18n="st_ready">Ready</span> <b class="pv-ready"><!--s:home-pv-ready-->41%<!--/s:home-pv-ready--></b></span><span><i class="k wip"></i><span data-i18n="st_wip">Work in Progress</span> <b class="pv-wip"><!--s:home-pv-wip-->26%<!--/s:home-pv-wip--></b></span></span>
             </a>
 
             <!-- Most recent news -->
             <a href="news.html" class="latest glass">
                 <span class="ic c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5"/></svg></span>
                 <span class="latest-text">
-                    <span class="eyebrow"><span data-i18n="nav_news">Latest News &amp; Updates</span><span class="news-date">30/11/2026</span></span>
-                    <b>Update &amp; News</b>
+                    <span class="eyebrow"><span data-i18n="nav_news">Latest News &amp; Updates</span><span class="news-date"><!--s:latest-date-->30/11/2026<!--/s:latest-date--></span></span>
+                    <b><!--s:latest-title-->Update &amp; News<!--/s:latest-title--></b>
                 </span>
                 <svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 12 9l-5.5 5.5"/></svg>
             </a>
@@ -192,9 +192,9 @@
         <p class="foot-note" data-i18n="disc">This is an independent community project and is not affiliated with BoehMod, Mojang, or Microsoft. We are only using the Decimation mod for the server.</p>
     </footer>
 
-    <script src="script.js?v=10"></script>
-    <script src="data.js?v=10"></script>
-    <script src="fx.js?v=10"></script>
+    <script src="script.js?v=13"></script>
+    <script src="data.js?v=13"></script>
+    <script src="fx.js?v=13"></script>
     <!-- real brand logos (Discord, TikTok, YouTube, Instagram) -->
     <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/brands.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/fontawesome.min.js"></script>
