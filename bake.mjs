@@ -6,13 +6,13 @@
 // This script copies the live data into the HTML itself. GitHub runs it by
 // itself (see .github/workflows/update-status.yml); nothing to do by hand.
 //
-//   node tools/bake.mjs                  reads from the database
-//   node tools/bake.mjs --data file.json reads {zones:[…], news:[…]} from a file
+//   node bake.mjs                  reads from the database
+//   node bake.mjs --data file.json reads {zones:[…], news:[…]} from a file
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://paperocolui.github.io/waybacktodeci/';
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 let changed = 0;
@@ -47,9 +47,9 @@ async function load() {
 
 let data;
 try { data = await load(); }
-catch (e) { console.log('Could not read the data, pages left as they are:', e.message); process.exit(0); }
+catch (e) { console.log('Could not read the data, pages left as they are:', e.message); process.exit(1); }
 const { zones, news } = data;
-if (!Array.isArray(zones) || !zones.length) { console.log('No zones received, pages left as they are.'); process.exit(0); }
+if (!Array.isArray(zones) || !zones.length) { console.log('No zones received, pages left as they are.'); process.exit(1); }
 
 // ---------- helpers ----------
 function put(html, name, content) {
@@ -137,6 +137,12 @@ write('llms.txt', [
     'These figures are current and replace any older percentage mentioned in the news posts below.',
     '',
     ...W.STATES.flatMap((k) => ['### ' + NAMES[k], '', st.by[k].map((z) => z.name).join(', ') || '(none)', '']),
+    '## Contacts',
+    '',
+    '- Email: paperoesiste@gmail.com',
+    '- Discord server: https://discord.gg/eGAmnQsYCA',
+    '- Owners on Discord: paperocolui, livingfate',
+    '',
     '## Pages',
     '',
     '- [Status](' + SITE + 'status.html): live map progress',
