@@ -1,15 +1,15 @@
 {
   "project": "Wayback to Deci",
   "page": "https://paperocolui.github.io/waybacktodeci/status.html",
-  "last_update": "2026-12-26T14:59:52.833092+00:00",
+  "last_update": "2026-12-30T17:32:27.134089+00:00",
   "total": 91,
   "ready": {
     "label": "Ready",
-    "count": 51,
-    "percent": 56,
+    "count": 52,
+    "percent": 57,
     "zones": [
       "Sibashin",
-      "Traning Airport Offices (Sibashin)",
+      "Training Airport Offices (Sibashin)",
       "Nadym",
       "Jericho",
       "Volcano",
@@ -58,13 +58,14 @@
       "Kaspikutsk Harbour",
       "Blagovekin (Farmouse & Gas Station)",
       "Ovalklov",
-      "Bukovka Cargo"
+      "Bukovka Cargo",
+      "Mebna Bridge"
     ]
   },
   "wip": {
     "label": "Work in Progress",
-    "count": 23,
-    "percent": 25,
+    "count": 24,
+    "percent": 26,
     "zones": [
       "Vault A",
       "Grodedovo",
@@ -88,13 +89,14 @@
       "Borisodedovo Metro Station",
       "Zhigurechny",
       "Sterlista Farmhouse",
-      "Klimovets - Harbour"
+      "Klimovets - Harbour",
+      "Sarnograd"
     ]
   },
   "todo": {
     "label": "Not Started Yet",
-    "count": 17,
-    "percent": 19,
+    "count": 15,
+    "percent": 17,
     "zones": [
       "Chapaluk Lighthouse",
       "Borisogorsk Farmhouse",
@@ -108,8 +110,6 @@
       "Severodvinsk (East, West & Metro)",
       "Construction Site",
       "IllLoveYou's Dungeon",
-      "Mebna Bridge",
-      "Sarnograd",
       "Muslavl Quarry",
       "Nakovsky Airfield (all)",
       "Bolkhov (Village + Gas Station)"
