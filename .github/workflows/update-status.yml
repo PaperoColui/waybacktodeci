@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: update-status
@@ -29,8 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Write the current data into the pages
-        run: node tools/bake.mjs
-      - name: Save the pages if something changed
+        run: node bake.mjs
+      - name: Save the pages and put them online if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "wayback-status-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -39,5 +42,9 @@ jobs:
             echo "Nothing changed."
           else
             git commit -m "Update status and news from the database"
+            git pull --rebase
             git push
+            # GitHub does not republish the site by itself after an automatic
+            # commit, so ask for it explicitly.
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
           fi
