@@ -1,12 +1,12 @@
 {
   "project": "Wayback to Deci",
   "page": "https://paperocolui.github.io/waybacktodeci/status.html",
-  "last_update": "2026-12-30T17:32:27.134089+00:00",
-  "total": 91,
+  "last_update": "2026-12-30T19:09:25.183354+00:00",
+  "total": 92,
   "ready": {
     "label": "Ready",
-    "count": 52,
-    "percent": 57,
+    "count": 53,
+    "percent": 58,
     "zones": [
       "Sibashin",
       "Training Airport Offices (Sibashin)",
@@ -59,7 +59,8 @@
       "Blagovekin (Farmouse & Gas Station)",
       "Ovalklov",
       "Bukovka Cargo",
-      "Mebna Bridge"
+      "Mebna Bridge",
+      "Sarnograd"
     ]
   },
   "wip": {
@@ -90,13 +91,13 @@
       "Zhigurechny",
       "Sterlista Farmhouse",
       "Klimovets - Harbour",
-      "Sarnograd"
+      "Klimovets Town"
     ]
   },
   "todo": {
     "label": "Not Started Yet",
     "count": 15,
-    "percent": 17,
+    "percent": 16,
     "zones": [
       "Chapaluk Lighthouse",
       "Borisogorsk Farmhouse",
