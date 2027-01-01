@@ -84,7 +84,19 @@
   "st_todo": "Non ancora iniziate",
   "st_todo_note": "(include modifiche minori o minime, modifiche massicce e costruzioni da zero)",
   "st_map": "Mappa: Builds/Zones/Turfs",
-  "st_updated": "Ultimo aggiornamento"
+  "st_updated": "Ultimo aggiornamento",
+  "nav_map": "Mappa di Bukovka",
+  "mp_search": "Cerca un luogo",
+  "mp_sat": "Satellite",
+  "mp_map": "Mappa",
+  "mp_none": "Non nella lista dello Status",
+  "mp_unplaced": "Non ancora segnata sulla mappa",
+  "mp_empty": "Nessun luogo trovato",
+  "mp_metro": "Accesso alla metro",
+  "mp_tunnel": "Accesso a un tunnel sotterraneo",
+  "mp_radio": "Zona radioattiva",
+  "mp_link": "Copia il link",
+  "mp_copied": "Link copiato"
  },
  "fr": {
   "nav_about": "À propos",
@@ -123,7 +135,19 @@
   "st_todo": "Pas encore commencé",
   "st_todo_note": "(comprend les changements mineurs ou très légers, les changements massifs et les constructions à partir de zéro)",
   "st_map": "Map : Builds/Zones/Turfs",
-  "st_updated": "Dernière mise à jour"
+  "st_updated": "Dernière mise à jour",
+  "nav_map": "Carte de Bukovka",
+  "mp_search": "Rechercher un lieu",
+  "mp_sat": "Satellite",
+  "mp_map": "Plan",
+  "mp_none": "Absent de la liste du Statut",
+  "mp_unplaced": "Pas encore placé sur la carte",
+  "mp_empty": "Aucun lieu trouvé",
+  "mp_metro": "Accès au métro",
+  "mp_tunnel": "Accès à un tunnel souterrain",
+  "mp_radio": "Zone radioactive",
+  "mp_link": "Copier le lien",
+  "mp_copied": "Lien copié"
  },
  "de": {
   "nav_about": "Über uns",
@@ -162,7 +186,19 @@
   "st_todo": "Noch nicht begonnen",
   "st_todo_note": "(umfasst kleine bis minimale Änderungen, massive Änderungen und komplette Neubauten)",
   "st_map": "Map: Builds/Zones/Turfs",
-  "st_updated": "Letztes Update"
+  "st_updated": "Letztes Update",
+  "nav_map": "Bukovka-Map",
+  "mp_search": "Ort suchen",
+  "mp_sat": "Satellit",
+  "mp_map": "Karte",
+  "mp_none": "Nicht in der Status-Liste",
+  "mp_unplaced": "Noch nicht auf der Karte",
+  "mp_empty": "Kein Ort gefunden",
+  "mp_metro": "Metro-Zugang",
+  "mp_tunnel": "Zugang zum unterirdischen Tunnel",
+  "mp_radio": "Radioaktive Zone",
+  "mp_link": "Link kopieren",
+  "mp_copied": "Link kopiert"
  },
  "pt": {
   "nav_about": "Sobre nós",
@@ -201,7 +237,19 @@
   "st_todo": "Ainda não iniciado",
   "st_todo_note": "(inclui mudanças pequenas ou mínimas, mudanças enormes e construções do zero)",
   "st_map": "Mapa: Builds/Zones/Turfs",
-  "st_updated": "Última atualização"
+  "st_updated": "Última atualização",
+  "nav_map": "Mapa de Bukovka",
+  "mp_search": "Buscar um lugar",
+  "mp_sat": "Satélite",
+  "mp_map": "Mapa",
+  "mp_none": "Fora da lista do Status",
+  "mp_unplaced": "Ainda não marcado no mapa",
+  "mp_empty": "Nenhum lugar encontrado",
+  "mp_metro": "Acesso ao metrô",
+  "mp_tunnel": "Acesso a túnel subterrâneo",
+  "mp_radio": "Zona radioativa",
+  "mp_link": "Copiar link",
+  "mp_copied": "Link copiado"
  },
  "ru": {
   "nav_about": "О нас",
@@ -240,7 +288,19 @@
   "st_todo": "Ещё не начато",
   "st_todo_note": "(включая мелкие и совсем небольшие правки, масштабные изменения и строительство с нуля)",
   "st_map": "Карта: Builds/Zones/Turfs",
-  "st_updated": "Последнее обновление"
+  "st_updated": "Последнее обновление",
+  "nav_map": "Карта Bukovka",
+  "mp_search": "Найти место",
+  "mp_sat": "Спутник",
+  "mp_map": "Схема",
+  "mp_none": "Нет в списке статуса",
+  "mp_unplaced": "Ещё не отмечено на карте",
+  "mp_empty": "Ничего не найдено",
+  "mp_metro": "Вход в метро",
+  "mp_tunnel": "Вход в подземный тоннель",
+  "mp_radio": "Радиоактивная зона",
+  "mp_link": "Скопировать ссылку",
+  "mp_copied": "Ссылка скопирована"
  },
  "es": {
   "nav_about": "Sobre nosotros",
@@ -279,7 +339,19 @@
   "st_todo": "Aún no empezado",
   "st_todo_note": "(incluye cambios menores o muy pequeños, cambios masivos y construcciones desde cero)",
   "st_map": "Mapa: Builds/Zones/Turfs",
-  "st_updated": "Última actualización"
+  "st_updated": "Última actualización",
+  "nav_map": "Mapa de Bukovka",
+  "mp_search": "Buscar un lugar",
+  "mp_sat": "Satélite",
+  "mp_map": "Mapa",
+  "mp_none": "No está en la lista de Estado",
+  "mp_unplaced": "Aún no marcado en el mapa",
+  "mp_empty": "Ningún lugar encontrado",
+  "mp_metro": "Acceso al metro",
+  "mp_tunnel": "Acceso a un túnel subterráneo",
+  "mp_radio": "Zona radiactiva",
+  "mp_link": "Copiar enlace",
+  "mp_copied": "Enlace copiado"
  },
  "ar": {
   "nav_about": "من نحن",
@@ -318,7 +390,19 @@
   "st_todo": "لم يبدأ بعد",
   "st_todo_note": "(يشمل التغييرات البسيطة أو الطفيفة جدًا، والتغييرات الكبيرة، والبناء من الصفر)",
   "st_map": "الخريطة: Builds/Zones/Turfs",
-  "st_updated": "آخر تحديث"
+  "st_updated": "آخر تحديث",
+  "nav_map": "خريطة Bukovka",
+  "mp_search": "ابحث عن مكان",
+  "mp_sat": "قمر صناعي",
+  "mp_map": "خريطة",
+  "mp_none": "غير مدرج في قائمة الحالة",
+  "mp_unplaced": "غير محدد على الخريطة بعد",
+  "mp_empty": "لم يتم العثور على أي مكان",
+  "mp_metro": "مدخل للمترو",
+  "mp_tunnel": "مدخل لنفق تحت الأرض",
+  "mp_radio": "منطقة مشعة",
+  "mp_link": "نسخ الرابط",
+  "mp_copied": "تم نسخ الرابط"
  },
  "ja": {
   "nav_about": "私たちについて",
@@ -357,7 +441,19 @@
   "st_todo": "未着手",
   "st_todo_note": "（小さな変更やごくわずかな変更、大規模な変更、ゼロからの建築を含みます）",
   "st_map": "マップ：Builds/Zones/Turfs",
-  "st_updated": "最終更新"
+  "st_updated": "最終更新",
+  "nav_map": "Bukovkaマップ",
+  "mp_search": "場所を検索",
+  "mp_sat": "航空写真",
+  "mp_map": "地図",
+  "mp_none": "ステータス一覧になし",
+  "mp_unplaced": "まだ地図上にありません",
+  "mp_empty": "見つかりませんでした",
+  "mp_metro": "地下鉄の入口あり",
+  "mp_tunnel": "地下トンネルの入口あり",
+  "mp_radio": "放射能地帯",
+  "mp_link": "リンクをコピー",
+  "mp_copied": "コピーしました"
  },
  "zh": {
   "nav_about": "关于我们",
@@ -396,7 +492,19 @@
   "st_todo": "尚未开始",
   "st_todo_note": "（包括细微或极小的改动、大规模改动以及从零开始的建造）",
   "st_map": "地图：Builds/Zones/Turfs",
-  "st_updated": "最近更新"
+  "st_updated": "最近更新",
+  "nav_map": "Bukovka 地图",
+  "mp_search": "搜索地点",
+  "mp_sat": "卫星",
+  "mp_map": "地图",
+  "mp_none": "不在状态列表中",
+  "mp_unplaced": "尚未在地图上标出",
+  "mp_empty": "未找到地点",
+  "mp_metro": "可进入地铁",
+  "mp_tunnel": "可进入地下隧道",
+  "mp_radio": "辐射区",
+  "mp_link": "复制链接",
+  "mp_copied": "链接已复制"
  }
 };
 
@@ -428,6 +536,10 @@
         aria.forEach(function (n, i) {
             var val = t ? t[n.getAttribute('data-i18n-aria')] : null;
             n.setAttribute('aria-label', val || originalAria[i]);
+        });
+        [].forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (n) {
+            if (!n.hasAttribute('data-ph')) n.setAttribute('data-ph', n.placeholder);
+            n.placeholder = (t && t[n.getAttribute('data-i18n-ph')]) || n.getAttribute('data-ph');
         });
         document.title = (t && pageKey && t[pageKey]) ? t[pageKey] + ' | Wayback to Deci' : originalTitle;
         document.documentElement.lang = code === 'pt' ? 'pt-BR' : code === 'zh' ? 'zh-Hans' : code;

@@ -1534,3 +1534,11 @@ html.menu-open .scroll-line { opacity: 0; }
 .fi-mail svg { width: 21px; height: 21px; }
 .fi-mail:hover { background: var(--accent); }
 .mail-row a.person { display: inline-flex; }
+
+/* link to the interactive map on the Status page */
+.ios-card a.map-link:not(.row):not(.mention) { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 15px 26px; background: linear-gradient(100deg, var(--accent), var(--accent-2)); color: #fff; font-family: var(--display); font-size: 0.98rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; box-shadow: 0 12px 34px var(--glow); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+.ios-card a.map-link:not(.row):not(.mention):hover { transform: translateY(-3px); box-shadow: 0 18px 46px var(--glow); }
+.map-link svg { width: 22px; height: 22px; }
+/* eight sections in the full-screen menu */
+.no-links a { padding-block: clamp(6px, 1.25vh, 15px); }
+.no-in { font-size: clamp(1.35rem, min(5.4vw, 5.3vh), 3.3rem); }

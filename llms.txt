@@ -6,23 +6,23 @@
 
 Last update: 31/12/2026 (day/month/year)
 
-- Ready: 59% (54 of 92 builds/zones/turfs)
-- Work in Progress: 28% (26 of 92 builds/zones/turfs)
-- Not Started Yet: 13% (12 of 92 builds/zones/turfs)
+- Ready: 61% (56 of 92 builds/zones/turfs)
+- Work in Progress: 27% (25 of 92 builds/zones/turfs)
+- Not Started Yet: 12% (11 of 92 builds/zones/turfs)
 
 These figures are current and replace any older percentage mentioned in the news posts below.
 
 ### Ready
 
-Sibashin, Training Airport Offices (Sibashin), Nadym, Jericho, Volcano, Krogszav, Fort Narodnaya, Weather Station, Bozkov Farmhouse, Polowzki Gas Station, Stazko, Alkotov, Lesngadan Factory Complex, Tolyamyssk Bridge (Safebridge + Checkpoints), Komsovropol Farmhouse, Duborg, Train Station, Roslanza, Bukovka Republic Police Department (Borisodedovo), Church, Farmville, Nico's Farm, Scrapyard, Borisodedovo, Griznkov - Town, Mebna Farmhouse, Purtsy Farmhouse, Berokza, Shooting Range, Second Safezone, Polebirsk Military Outpost, Buzutov Fishing House, Bukovka Training Airfield, Saw Mill, Kironsk Warehouse, Military Outpost, Birobikhov Metro Station, Darinkas Nu - Oil Rig, Krovoyarsk Bridge, Laboratory, Military Base, Obnirtau Military Checkpoint, Clan Graveyard (Tauvny), Obnirtau Village, Ussuringru, Navodneniye s Severa Dam, Bukovka MBRS, Kaspikutsk Harbour, Blagovekin (Farmouse & Gas Station), Ovalklov, Bukovka Cargo, Mebna Bridge, Sarnograd, Borisogorsk Farmhouse
+Sibashin, Training Airport Offices (Sibashin), Nadym, Jericho, Volcano, Krogszav, Fort Narodnaya, Weather Station, Bozkov Farmhouse, Polowzki Gas Station, Stazko, Alkotov, Lesngadan Factory Complex, Tolyamyssk Bridge (Safebridge + Checkpoints), Komsovropol Farmhouse, Duborg, Train Station, Roslanza, Bukovka Republic Police Department (Borisodedovo), Church, Farmville, Nico's Farm, Scrapyard, Borisodedovo, Griznkov - Town, Mebna Farmhouse, Purtsy Farmhouse, Berokza, Shooting Range, Second Safezone, Polebirsk Military Outpost, Buzutov Fishing House, Bukovka Training Airfield, Saw Mill, Kironsk Warehouse, Military Outpost, Birobikhov Metro Station, Obnirtau Military Checkpoint, Obnirtau Village, Bukovka Cargo, Military Base, Laboratory, Krovoyarsk Bridge, Ovalklov, Borisogorsk Farmhouse, Hydra Bunker, Bukovka MBRS, Blagovekin (Farmouse & Gas Station), Ussuringru, Kaspikutsk Harbour, Darinkas Nu - Oil Rig, Clan Graveyard (Tauvny), Mebna Bridge, Sarnograd, Muslavl Quarry, Navodneniye s Severa Dam
 
 ### Work in Progress
 
-Vault A, Grodedovo, Dezlotov, Orezny (Town & Metro), Biysk Prison, Griznkov - Farmhouse, Nakhomara, Kopeleuz Factory Block, Birobikhov Training Facility, North Birobikhov, South Birobikhov, Spawn, Vault U, Vault B, Vault Z, Prison Bunker, Veles ka'yer, Powerplant, Kironsk Bandit Camp, Borisodedovo Metro Station, Zhigurechny, Sterlista Farmhouse, Klimovets - Harbour, Klimovets Town, Radio Station, Hydra Bunker
+Vault A, Grodedovo, Dezlotov, Orezny (Town & Metro), Biysk Prison, Griznkov - Farmhouse, Nakhomara, Kopeleuz Factory Block, Birobikhov Training Facility, North Birobikhov, South Birobikhov, Spawn, Vault U, Vault B, Vault Z, Prison Bunker, Radio Station, Sterlista Farmhouse, Veles ka'yer, Klimovets - Harbour, Borisodedovo Metro Station, Powerplant, Kironsk Bandit Camp, Zhigurechny, Klimovets Town
 
 ### Not Started Yet
 
-Chapaluk Lighthouse, SCP Bunker, Hell, Green Island Radio Base, Porkhov Fortress, Velivets Commercial Airport, Severodvinsk (East, West & Metro), Construction Site, IllLoveYou's Dungeon, Muslavl Quarry, Nakovsky Airfield (all), Bolkhov (Village + Gas Station)
+Chapaluk Lighthouse, SCP Bunker, Hell, Green Island Radio Base, Porkhov Fortress, Velivets Commercial Airport, Severodvinsk (East, West & Metro), Construction Site, IllLoveYou's Dungeon, Nakovsky Airfield (all), Bolkhov (Village + Gas Station)
 
 ## Contacts
 
@@ -33,6 +33,7 @@ Chapaluk Lighthouse, SCP Bunker, Hell, Green Island Radio Base, Porkhov Fortress
 ## Pages
 
 - [Status](https://paperocolui.github.io/waybacktodeci/status.html): live map progress
+- [Bukovka Map](https://paperocolui.github.io/waybacktodeci/map.html): interactive map with the position and state of every zone
 - [Latest News & Updates](https://paperocolui.github.io/waybacktodeci/news.html)
 - [About Us](https://paperocolui.github.io/waybacktodeci/about.html)
 - [Social Media & Community Listings](https://paperocolui.github.io/waybacktodeci/community.html)

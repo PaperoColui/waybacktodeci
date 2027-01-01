@@ -40,7 +40,7 @@ async function load() {
         return r.json();
     };
     return {
-        zones: await get('wbtd_zones?select=name,status,updated_at&order=position.asc,id.asc'),
+        zones: await get('wbtd_zones?select=id,name,status,updated_at&order=position.asc,id.asc'),
         news: await get('wbtd_news?select=id,date,title,body&published=is.true&order=date.desc,id.desc'),
     };
 }
@@ -107,6 +107,14 @@ if (news && news.length) {
 }
 write('index.html', h);
 
+// ---------- map.html ----------
+const mapText = 'Interactive map of Bukovka, the classic Minecraft Decimation map being rebuilt by Wayback to Deci: cities, bunkers, military bases and roads with the progress of every zone. ' + p('ready') + ' ready, ' + p('wip') + ' work in progress, ' + p('todo') + ' not started yet.';
+h = read('map.html');
+h = put(h, 'mapdesc', '<meta name="description" content="' + attr(mapText) + '">');
+h = put(h, 'mapog', '<meta property="og:description" content="' + attr(mapText) + '">');
+if (zones.every((z) => z.id)) h = put(h, 'mapzones', JSON.stringify(zones.map(({ id, name, status }) => ({ id, name, status }))).replace(/</g, '\\u003c'));
+write('map.html', h);
+
 // ---------- news.html ----------
 if (news && news.length) {
     write('news.html', put(read('news.html'), 'news', '\n' + news.map((x) => '            ' + W.newsCard(x)).join('\n') + '\n            '));
@@ -146,6 +154,7 @@ write('llms.txt', [
     '## Pages',
     '',
     '- [Status](' + SITE + 'status.html): live map progress',
+    '- [Bukovka Map](' + SITE + 'map.html): interactive map with the position and state of every zone',
     '- [Latest News & Updates](' + SITE + 'news.html)',
     '- [About Us](' + SITE + 'about.html)',
     '- [Social Media & Community Listings](' + SITE + 'community.html)',
@@ -158,7 +167,7 @@ write('llms.txt', [
 ].join('\n'));
 
 const day = (iso) => String(iso || '').slice(0, 10);
-const pages = [['', day(last) || (news && news[0] && news[0].date)], ['status.html', day(last)], ['news.html', news && news[0] && news[0].date], ['about.html'], ['community.html'], ['building-team.html']];
+const pages = [['', day(last) || (news && news[0] && news[0].date)], ['status.html', day(last)], ['map.html', day(last)], ['news.html', news && news[0] && news[0].date], ['about.html'], ['community.html'], ['building-team.html']];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     pages.map(([u, d]) => '  <url><loc>' + SITE + u + '</loc>' + (d ? '<lastmod>' + d + '</lastmod>' : '') + '</url>').join('\n') + '\n</urlset>\n');
 
