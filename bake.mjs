@@ -108,7 +108,7 @@ if (news && news.length) {
 write('index.html', h);
 
 // ---------- map.html ----------
-const mapText = 'Interactive map of Bukovka (beta, still approximate) with directions between places, the classic Minecraft Decimation map being rebuilt by Wayback to Deci: cities, bunkers, military bases and roads with the progress of every zone. ' + p('ready') + ' ready, ' + p('wip') + ' work in progress, ' + p('todo') + ' not started yet.';
+const mapText = 'Interactive map of Bukovka (beta, still approximate) with directions, stops and alternative routes, the classic Minecraft Decimation map being rebuilt by Wayback to Deci: cities, bunkers, military bases and roads with the progress of every zone. ' + p('ready') + ' ready, ' + p('wip') + ' work in progress, ' + p('todo') + ' not started yet.';
 h = read('map.html');
 h = put(h, 'mapdesc', '<meta name="description" content="' + attr(mapText) + '">');
 h = put(h, 'mapog', '<meta property="og:description" content="' + attr(mapText) + '">');

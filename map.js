@@ -23,7 +23,7 @@
         return s.every(function (x) { return x === s[0]; }) ? s[0] : 'wip';
     }
 
-    var route = { on: false, a: null, b: null, act: '', way: null };
+    var route = { on: false, stops: [], act: -1, ways: [], way: null, hot: null };
 
     /* ---------- labels: one for each place, one for each area inside a place ---------- */
     var items = [], byId = {};
@@ -108,13 +108,26 @@
     img.src = root.getAttribute('data-terrain');
     var P = {}, R = {};
     Object.keys(D.terrain).forEach(function (n) { P[n] = new Path2D(D.terrain[n]); });
-    Object.keys(D.roads).forEach(function (n) { R[n] = new Path2D(D.roads[n]); });
+    /* roads and routes with rounded corners */
+    function trace(path, l) {
+        path.moveTo(l[0][0], l[0][1]);
+        for (var i = 1; i < l.length - 1; i++) {
+            var a = l[i - 1], p = l[i], b = l[i + 1], da = Math.hypot(p[0] - a[0], p[1] - a[1]) || 1, db = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1, r = Math.min(5, da / 2, db / 2);
+            path.lineTo(p[0] - (p[0] - a[0]) * r / da, p[1] - (p[1] - a[1]) * r / da);
+            path.quadraticCurveTo(p[0], p[1], p[0] + (b[0] - p[0]) * r / db, p[1] + (b[1] - p[1]) * r / db);
+        }
+        path.lineTo(l[l.length - 1][0], l[l.length - 1][1]);
+    }
+    Object.keys(D.roads).forEach(function (n) {
+        R[n] = new Path2D();
+        D.roads[n].split('M').forEach(function (l) { if (l) trace(R[n], l.split('L').map(function (p) { return p.split(' ').map(Number); })); });
+    });
     D.places.forEach(function (p) { (p.s || []).forEach(function (s) { s.path = new Path2D(s[0]); }); });
     var dark = window.matchMedia('(prefers-color-scheme: light)');
     function theme() {
         return dark.matches
             ? { land: '#e9e6df', snow: '#ffffff', sand: '#f1dfb4', water: '#9fc3dd', edge: '#7ea8c6', r: ['#ee3d12', '#f58a4b', '#ffffff', '#ffffff'], rc: ['#b92c0a', '#cf6a2e', '#bdb6a8', '#cfc9bd'], grid: 'rgba(22,22,23,.06)', shade: 'rgba(120,120,130,.35)' }
-            : { land: '#232326', snow: '#3a3a3f', sand: '#4a4234', water: '#101c2b', edge: '#2b4563', r: ['#ff4a1f', '#ff9a5c', '#8d8d95', '#5f5f67'], rc: ['#5e1808', '#5a3015', '#161617', '#161617'], grid: 'rgba(255,255,255,.035)', shade: 'rgba(0,0,0,.4)' };
+            : { land: '#303034', snow: '#4a4a50', sand: '#4a4234', water: '#101c2b', edge: '#2b4563', r: ['#ff4a1f', '#ff9a5c', '#8d8d95', '#5f5f67'], rc: ['#5e1808', '#5a3015', '#161617', '#161617'], grid: 'rgba(255,255,255,.035)', shade: 'rgba(0,0,0,.4)' };
     }
     var TINT = { ready: [60, 207, 123], wip: [247, 169, 40], todo: [240, 105, 94], none: [170, 170, 178] };
     function draw() { if (!queued) { queued = true; requestAnimationFrame(render); } }
@@ -139,6 +152,8 @@
             ctx.fillStyle = c.snow; ctx.fill(P.snow, 'evenodd');
             ctx.strokeStyle = c.shade; ctx.lineWidth = 1.2 / k; ctx.stroke(P.snow);
             ctx.fillStyle = c.sand; ctx.fill(P.sand, 'evenodd');
+            /* a hint of the real woods and hills under the flat colours */
+            if (ready) { ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = dark.matches ? 0.45 : 0.4; ctx.drawImage(img, 0, 0, D.w, D.h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
             ctx.fillStyle = c.water; ctx.fill(P.water, 'evenodd');
             ctx.strokeStyle = c.edge; ctx.lineWidth = 1.3 / k; ctx.stroke(P.water);
         }
@@ -157,7 +172,7 @@
                 ctx.strokeStyle = 'rgba(' + rgb + ',' + (off ? 0.15 : 0.95) + ')'; ctx.lineWidth = (me ? 2.6 : 1.3) / k; ctx.stroke(sh.path);
             });
         });
-        if (route.way) drawWay(base);
+        if (route.way) drawWays(base);
         ctx.restore();
         ctx.strokeStyle = 'rgba(255,74,31,.55)'; ctx.lineWidth = 1.5 / k; ctx.strokeRect(0, 0, D.w, D.h);
         labels(); scaleState();
@@ -165,9 +180,11 @@
 
     /* Which names fit: important ones first, the small ones appear while zooming in */
     var FROM = { 1: 0, 2: 1.15, 3: 1.9, 4: 2.9 };
-    function main(it) { return it.p.id === sel || (route.a && route.a.id === it.p.id) || (route.b && route.b.id === it.p.id); }
+    function main(it) { return it.p.id === sel || route.stops.some(function (q) { return q && q.id === it.p.id; }); }
     function labels() {
-        var placed = [], order = items.slice().sort(function (a, b) { return (main(b) && !b.area) - (main(a) && !a.area) || a.order - b.order; });
+        marks();
+        /* names keep clear of the bubbles on the routes */
+        var placed = bubbles.filter(function (b) { return b && !b.hidden; }).map(function (b) { var w = b.textContent.length * 4.3 + 14; return [b.px - w, b.py - 16, b.px + w, b.py + 16]; }), order = items.slice().sort(function (a, b) { return (main(b) && !b.area) - (main(a) && !a.area) || a.order - b.order; });
         order.forEach(function (it) {
             var me = !!main(it), x = (it.x - cx) * k + vw / 2, y = (it.y - cy) * k + vh / 2;
             var vis = it.label && (k >= FROM[it.t] || ((me || filter) && !it.area)) && (!filter || it.s === filter || (it.area && it.plain && mix(it.p.z) === filter) || zoneMatch(it));
@@ -189,10 +206,6 @@
             cl.toggle('group', !it.area && k >= FROM[4] && !!it.p.a && it.p.a.filter(function (a) { return a.z; }).length > 1);
             if (x > -200 && y > -80 && x < vw + 200 && y < vh + 80) it.el.style.transform = 'translate(' + Math.round(x - it.w / 2) + 'px,' + Math.round(y - (it.plain ? it.h / 2 : 8)) + 'px)';
             else if (text || vis) it.el.style.transform = 'translate(-999px,-999px)';
-        });
-        ['a', 'b'].forEach(function (e) {
-            var q = route.on && route[e], pin = pins[e]; pin.hidden = !q;
-            if (q) pin.style.transform = 'translate(' + Math.round((q.x - cx) * k + vw / 2) + 'px,' + Math.round((q.y - cy) * k + vh / 2) + 'px)';
         });
     }
     function zoneMatch(it) { return !it.area && it.z.some(function (i) { return zones[i] && zones[i].status === filter; }); }
@@ -254,7 +267,7 @@
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         var wx = cx + (p.x - vw / 2) / k, wy = cy + (p.y - vh / 2) / k;
         D.places.forEach(function (q) { (q.s || []).forEach(function (s) { if (ctx.isPointInPath(s.path, wx, wy)) hit = q.id; }); });
-        if (route.on) { if (hit) pick(endOf(hit)); else if (route.act && wx > 0 && wy > 0 && wx < D.w && wy < D.h) pick({ x: wx, y: wy }); return; }
+        if (route.on) { if (route.act < 0 && tapWay(wx, wy)) return; if (hit) pick(endOf(hit)); else if (route.act < 0) ask.hidden = true; else if (wx > 0 && wy > 0 && wx < D.w && wy < D.h) pick({ x: wx, y: wy }); return; }
         if (hit) select(hit, true); else if (sel) select('');
         if (document.activeElement === search) search.blur();
         if (small.matches && !hit) panel.classList.remove('full');
@@ -308,27 +321,27 @@
     function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, ''); }
     function zname(i) { return zones[i] ? zones[i].name : ''; }
     function list() {
-        var q = plain((route.on ? (route.act && typed ? ends[route.act].value : '') : search.value).trim()), placed = {}, rows = [], filter = route.on ? '' : curFilter();
+        var q = plain((route.on ? (route.act >= 0 && typed ? inputs()[route.act].value : '') : search.value).trim()), placed = {}, rows = [], filter = route.on ? '' : curFilter();
         D.places.forEach(function (p) {
             var it = byId[p.id]; p.z.forEach(function (i) { placed[i] = 1; });
             var hay = plain([it.label].concat(p.z.map(zname), (p.a || []).map(function (a) { return a.name; })).join(' | '));
             if (!it.label || (q && hay.indexOf(q) < 0)) return;
             if (filter && it.s !== filter && !zoneMatch(it)) return;
-            rows.push({ n: it.label, s: it.s, id: p.id, c: p.z.length, top: q && plain(it.label).indexOf(q) === 0 });
+            rows.push({ n: it.label, s: it.s, id: p.id, top: q && plain(it.label).indexOf(q) === 0 });
         });
         all.forEach(function (z) {
             if (route.on || placed[z.id] || (filter && z.status !== filter) || (q && plain(z.name).indexOf(q) < 0)) return;
-            rows.push({ n: shortName(z.name), s: z.status, id: '', c: 1 });
+            rows.push({ n: shortName(z.name), s: z.status, id: '' });
         });
         rows.sort(function (a, b) { return (b.top ? 1 : 0) - (a.top ? 1 : 0) || a.n.localeCompare(b.n); });
         listEl.innerHTML = rows.map(function (r) {
             return '<li><button type="button" class="s-' + r.s + '"' + (r.id ? ' data-id="' + r.id + '"' : ' disabled') + '>' + (ICON[r.s] || ICON.none) +
-                '<span>' + W.esc(r.n) + (r.id ? '' : '<small>' + W.esc(tr('mp_unplaced')) + '</small>') + '</span>' + (r.c > 1 ? '<em>' + r.c + '</em>' : '') + '</button></li>';
+                '<span>' + W.esc(r.n) + (r.id ? '' : '<small>' + W.esc(tr('mp_unplaced')) + '</small>') + '</span>' + '</button></li>';
         }).join('') || '<li class="bm-empty">' + W.esc(tr('mp_empty')) + '</li>';
     }
     search.addEventListener('input', function () { if (sel) select(''); list(); openList(); });
     search.addEventListener('focus', openList);
-    $('.bm-dir', root).addEventListener('click', function () { startRoute('a', null); });
+    $('.bm-dir', root).addEventListener('click', function () { startRoute(); });
     search.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { var b = $('button[data-id]', listEl); if (b) { b.click(); search.blur(); } }
         if (e.key === 'Escape') { search.value = ''; list(); search.blur(); }
@@ -352,7 +365,7 @@
     }
     cardEl.addEventListener('click', function (e) {
         if (e.target.closest('.bm-x')) { select(''); return; }
-        if (e.target.closest('.bm-godir')) { startRoute('a', endOf(sel)); return; }
+        if (e.target.closest('.bm-godir')) { startRoute(endOf(sel)); return; }
         copyLink(e, sel);
     });
     function copyLink(e, hash) {
@@ -379,7 +392,7 @@
     window.addEventListener('hashchange', function () { openHash(); });
     function openHash() {
         var h = decodeURIComponent(location.hash.slice(1)), two = h.split('/');
-        if (two.length === 2) { var a = endOf(two[0]), b = endOf(two[1]); if (a && b && h !== routeHash()) { route.on = true; route.a = a; route.b = b; route.act = ''; routeView(true); } return true; }
+        if (two.length > 1) { var l = two.map(endOf); if (l.every(Boolean) && l.length <= MAX && h !== routeHash()) { sel = ''; panel.classList.remove('has-card'); route.on = true; route.stops = l; route.act = -1; typed = false; rows(); routeView(true); } return true; }
         if (!byId[h]) return false;
         if (route.on) stopRoute();
         if (h !== sel) select(h, true);
@@ -392,16 +405,16 @@
     var note = $('.bm-note', root);
     note.addEventListener('click', function () { note.classList.toggle('open'); });
 
-    /* ---------- directions from A to B ----------
+    /* ---------- directions: from A to B, with stops and alternative ways ----------
        Dijkstra on the road network of map-data.js. Big roads are preferred; the stretch between a place
        and the nearest good road is a straight line, and water costs much more than land. */
-    var N = D.net, near = [], COST = [3.5, 1, 1.12, 1.3, 1.6], typed = false;
+    var N = D.net, near = [], COST = [3.5, 1, 1.04, 1.1, 1.25], MAX = 8, typed = false, LET = 'ABCDEFGH';
     for (var q0 = 0; q0 < N.n.length / 2; q0++) near.push([]);
-    N.e.forEach(function (e) { var d = gap(e[0], e[1]); near[e[0]].push([e[1], e[2], d]); near[e[1]].push([e[0], e[2], d]); });
+    N.e.forEach(function (e, i) { var d = gap(e[0], e[1]); near[e[0]].push([e[1], e[2], d, i]); near[e[1]].push([e[0], e[2], d, i]); });
     function px(i) { return N.n[i * 2]; } function py(i) { return N.n[i * 2 + 1]; }
     function gap(i, j) { return Math.hypot(px(i) - px(j), py(i) - py(j)); }
-    var ends = { a: $('.bm-from input', root), b: $('.bm-to input', root) }, pins = { a: $('.bm-pin.a', root), b: $('.bm-pin.b', root) };
-    var wayEl = $('.bm-way', root);
+    var routeEl = $('.bm-route', root), rowsEl = $('.bm-ends', root), wayEl = $('.bm-way', root), sumEl = $('.bm-sum', root), ask = $('.bm-ask', root);
+    var pins = [], bubbles = [];
     function endOf(id) {
         var m = /^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(id);
         if (m) return { x: Math.min(+m[1], D.w), y: Math.min(+m[2], D.h) };
@@ -409,7 +422,11 @@
     }
     function endName(q) { return !q ? '' : q.id ? byId[q.id].label : tr('mp_point'); }
     function endHash(q) { return q.id || q.x.toFixed(1) + ',' + q.y.toFixed(1); }
-    function routeHash() { return route.a && route.b ? endHash(route.a) + '/' + endHash(route.b) : ''; }
+    function full() { return route.stops.every(Boolean); }
+    function routeHash() { return route.on && full() ? route.stops.map(endHash).join('/') : ''; }
+    function inputs() { return $$('input', rowsEl); }
+
+    /* --- the calculation --- */
     function wet(x, y) { return ctx.isPointInPath(P.water, x, y, 'evenodd'); }
     function offroad(ax, ay, bx, by) {
         var d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 3)), w = 0;
@@ -418,190 +435,404 @@
     }
     /* where somebody standing in q can get on the road */
     function access(q) {
-        var l = N.e.map(function (e) {
+        if (q.acc) return q.acc;
+        var l = N.e.map(function (e, i) {
             var ax = px(e[0]), ay = py(e[0]), dx = px(e[1]) - ax, dy = py(e[1]) - ay;
             var t = Math.max(0, Math.min(1, ((q.x - ax) * dx + (q.y - ay) * dy) / (dx * dx + dy * dy || 1)));
-            return { e: e, x: ax + t * dx, y: ay + t * dy, d: Math.hypot(q.x - ax - t * dx, q.y - ay - t * dy) };
+            return { e: e, i: i, x: ax + t * dx, y: ay + t * dy, d: Math.hypot(q.x - ax - t * dx, q.y - ay - t * dy) };
         }).sort(function (a, b) { return a.d - b.d; });
         var lim = l[0].d * 1.8 + 30;
         l = l.filter(function (c, i) { return i < 90 && c.d <= lim; });
         l.forEach(function (c) { var o = offroad(q.x, q.y, c.x, c.y); c.c = o.c; c.w = o.w; });
-        return l;
+        return (q.acc = l);
     }
-    function findWay(A, B) {
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        var from = access(A), to = access(B), dist = [], prev = [], done = [], i, best, o = offroad(A.x, A.y, B.x, B.y);
+    /* best way between two stops; pen makes some roads dearer, to look for another way */
+    function leg(A, B, pen) {
+        var from = access(A), to = access(B), dist = [], prev = [], done = [], i, o = offroad(A.x, A.y, B.x, B.y);
+        function cost(l, e, d) { return d * COST[l] * (pen[e] || 1); }
         for (i = 0; i < near.length; i++) dist.push(Infinity);
-        from.forEach(function (c) { [0, 1].forEach(function (s) { var n = c.e[s], d = c.c + Math.hypot(c.x - px(n), c.y - py(n)) * COST[c.e[2]]; if (d < dist[n]) { dist[n] = d; prev[n] = c; } }); });
+        from.forEach(function (c) { [0, 1].forEach(function (s) { var n = c.e[s], d = c.c + cost(c.e[2], c.i, Math.hypot(c.x - px(n), c.y - py(n))); if (d < dist[n]) { dist[n] = d; prev[n] = c; } }); });
         for (;;) {
             var u = -1;
             for (i = 0; i < dist.length; i++) if (!done[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i;
             if (u < 0) break;
             done[u] = 1;
-            near[u].forEach(function (n) { var d = dist[u] + n[2] * COST[n[1]]; if (d < dist[n[0]]) { dist[n[0]] = d; prev[n[0]] = [u, n[1]]; } });
+            near[u].forEach(function (n) { var d = dist[u] + cost(n[1], n[3], n[2]); if (d < dist[n[0]]) { dist[n[0]] = d; prev[n[0]] = [u, n[1], n[3]]; } });
         }
-        best = { c: o.c, direct: true };
+        var best = { c: o.c, direct: true };
         to.forEach(function (c) {
-            [0, 1].forEach(function (s) { var n = c.e[s], d = dist[n] + c.c + Math.hypot(c.x - px(n), c.y - py(n)) * COST[c.e[2]]; if (d < best.c) best = { c: d, n: n, t: c }; });
-            from.forEach(function (f) { if (f.e === c.e) { var d = f.c + c.c + Math.hypot(f.x - c.x, f.y - c.y) * COST[c.e[2]]; if (d < best.c) best = { c: d, f: f, t: c }; } });
+            [0, 1].forEach(function (s) { var n = c.e[s], d = dist[n] + c.c + cost(c.e[2], c.i, Math.hypot(c.x - px(n), c.y - py(n))); if (d < best.c) best = { c: d, n: n, t: c }; });
+            from.forEach(function (f) { if (f.e === c.e) { var d = f.c + c.c + cost(c.e[2], c.i, Math.hypot(f.x - c.x, f.y - c.y)); if (d < best.c) best = { c: d, f: f, t: c }; } });
         });
-        /* points of the way; l = kind of road used to get there (0 on foot, -1 over water) */
-        var pts = [{ x: A.x, y: A.y }], back = [], n, p;
-        if (best.direct) pts.push({ x: B.x, y: B.y, l: o.w ? -1 : 0 });
+        /* points of the way; l = kind of road used to get there (0 on foot, -1 over water), e = its stretch */
+        var pts = [{ x: A.x, y: A.y }], back = [], n, p, used = [], sum = 0;
+        if (best.direct) { pts.push({ x: B.x, y: B.y, l: o.w ? -1 : 0 }); sum = o.c; }
         else {
             var t = best.t, f = best.f;
             if (!f) {
-                for (n = best.n; ; n = p[0]) { p = prev[n]; back.push({ x: px(n), y: py(n), l: p.e ? p.e[2] : p[1], j: near[n].length }); if (p.e) { f = p; break; } }
+                for (n = best.n; ; n = p[0]) { p = prev[n]; back.push({ x: px(n), y: py(n), l: p.e ? p.e[2] : p[1], e: p.e ? p.i : p[2], n: n }); if (p.e) { f = p; break; } }
                 back.reverse();
             }
             pts.push({ x: f.x, y: f.y, l: f.w ? -1 : 0 });
             pts = pts.concat(back);
-            pts.push({ x: t.x, y: t.y, l: t.e[2] }, { x: B.x, y: B.y, l: t.w ? -1 : 0 });
+            pts.push({ x: t.x, y: t.y, l: t.e[2], e: t.i }, { x: B.x, y: B.y, l: t.w ? -1 : 0 });
+            sum = f.c + t.c;
         }
         pts = pts.filter(function (q, i) { return !i || Math.hypot(q.x - pts[i - 1].x, q.y - pts[i - 1].y) > 0.05; });
+        if (pts.length < 2) pts.push({ x: B.x + 0.1, y: B.y, l: 0 });
         pts[0].d = 0;
-        for (i = 1; i < pts.length; i++) pts[i].d = pts[i - 1].d + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-        return describe(pts);
-    }
-    function describe(pts) {
-        var len = pts[pts.length - 1].d, i, steps = [], share = {};
-        function spot(d) {
-            d = Math.max(0, Math.min(len, d));
-            for (var i = 1; i < pts.length - 1 && pts[i].d < d; i++);
-            var a = pts[i - 1], b = pts[i], t = (d - a.d) / (b.d - a.d || 1);
-            return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
-        }
-        function bearing(d, e) { var a = spot(d), b = spot(e); return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; }
-        function turn(d) { var t = bearing(d, d + 9) - bearing(d - 9, d); return ((t + 540) % 360) - 180; }
         for (i = 1; i < pts.length; i++) {
-            var l = pts[i].l, d = pts[i - 1].d, last = steps[steps.length - 1];
-            share[l] = (share[l] || 0) + pts[i].d - d;
-            if (!last) { steps.push({ l: l, d: 0, b: bearing(0, 12) }); continue; }
-            var run = 0, j = i;
-            while (j < pts.length && pts[j].l === l) { run = pts[j].d - d; j++; }
-            /* a few metres of another road are not worth a line */
-            if (l !== last.l && run >= 6 && last.d2 !== l) {
-                if (d - last.d < 6) { last.l = l; continue; }
-                steps.push({ l: l, d: d, t: turn(d) });
-            } else if (l === last.l && pts[i - 1].j > 2 && Math.abs(turn(d)) > 50 && d - last.d > 8) steps.push({ l: l, d: d, t: turn(d) });
+            var g = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); pts[i].d = pts[i - 1].d + g;
+            if (pts[i].e !== undefined) { used.push([pts[i].e, g]); sum += g * COST[pts[i].l]; }
         }
-        /* places along the way, each one in the step that goes by it */
-        D.places.forEach(function (p) {
-            if ((route.a.id === p.id) || (route.b.id === p.id)) return;
-            var m = 15, at = -1;
-            for (var d = 0; d <= len; d += 4) { var q = spot(d), g = Math.hypot(q.x - p.x, q.y - p.y); if (g < m) { m = g; at = d; } }
-            if (at < 0) return;
-            for (var i = steps.length - 1; i > 0 && steps[i].d > at; i--);
-            (steps[i].by = steps[i].by || []).push({ d: at, id: p.id });
-        });
-        steps.forEach(function (s) { if (s.by) s.by.sort(function (a, b) { return a.d - b.d; }); });
-        var road = new Path2D(), foot = new Path2D(), roadLen = 0;
-        for (i = 1; i < pts.length; i++) {
-            var w = pts[i].l > 0 ? road : foot; w.moveTo(pts[i - 1].x, pts[i - 1].y); w.lineTo(pts[i].x, pts[i].y);
-        }
-        return { pts: pts, steps: steps, len: len, share: share, road: road, foot: foot, p: calm ? 1 : 0 };
+        return { pts: pts, used: used, c: sum, len: pts[pts.length - 1].d };
     }
-    function drawWay(base) {
-        var w = route.way, show = w.len * w.p, line = Math.max(5, Math.min(11, base * k * 1.5)), i, a, b, t;
-        var road = w.road, foot = w.foot;
-        if (w.p < 1) {   /* the way draws itself from A to B */
-            road = new Path2D(); foot = new Path2D();
-            for (i = 1; i < w.pts.length && w.pts[i - 1].d < show; i++) {
-                a = w.pts[i - 1]; b = w.pts[i]; t = Math.min(1, (show - a.d) / (b.d - a.d));
-                var q = b.l > 0 ? road : foot; q.moveTo(a.x, a.y); q.lineTo(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+    function trip(pen) {
+        var w = { legs: [], c: 0, len: 0, used: {}, seq: [], road: 0 };
+        for (var i = 1; i < route.stops.length; i++) {
+            var g = leg(route.stops[i - 1], route.stops[i], pen); g.at = w.len;
+            w.legs.push(g); w.c += g.c; w.len += g.len;
+            g.used.forEach(function (u) { w.used[u[0]] = Math.max(w.used[u[0]] || 0, u[1]); w.seq.push(u[0]); });
+        }
+        Object.keys(w.used).forEach(function (e) { w.road += w.used[e]; });
+        return w;
+    }
+    /* the best way, then others that are really different and not much worse */
+    function findWays() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        var best = trip({}), list = [best], tries = [], n = best.seq.length;
+        function add(t) {
+            /* no long walks: they are not another road */
+            if (list.length > 2 || t.c > best.c * 1.4 || t.len - t.road > best.len - best.road + 15) return;
+            var fresh = list.every(function (o) {
+                var same = 0; Object.keys(t.used).forEach(function (e) { if (o.used[e]) same += Math.min(o.used[e], t.used[e]); });
+                return same < 0.78 * Math.max(t.road, 1) && t.road - same > 18;
+            });
+            if (fresh) list.push(t);
+        }
+        [1.3, 1.7, 2.5, 4].forEach(function (f) { var pen = {}; list.forEach(function (w) { w.seq.forEach(function (e) { pen[e] = f; }); }); add(trip(pen)); });
+        for (var s = 0; s < 4; s++) { var pen = {}; best.seq.slice(Math.floor(n * s / 4), Math.ceil(n * (s + 1) / 4)).forEach(function (e) { pen[e] = 6; }); tries.push(trip(pen)); }
+        tries.sort(function (a, b) { return a.c - b.c; }).forEach(add);
+        list = [best].concat(list.slice(1).sort(function (a, b) { return a.c - b.c; }));
+        list.forEach(describe);
+        var named = {};
+        list.forEach(function (w) {
+            /* "via": a known place, as far as possible from the other ways */
+            var top = -1; w.via = '';
+            w.by.forEach(function (b) {
+                var q = byId[b.id], far = Math.min.apply(0, [45].concat(list.map(function (o) { return o === w ? 45 : away(o, q.x, q.y); }))), v = far + q.p.f * 2;
+                if (!named[b.id] && v > top) { top = v; w.via = b.id; }
+            });
+            named[w.via] = 1;
+            w.diff = Math.round((w.len / best.len - 1) * 100);
+            /* where the bubble goes: the point furthest from the other ways */
+            var m = -1;
+            for (var d = w.len * 0.06; list.length > 1 && d < w.len * 0.94; d += 6) {
+                var q = spot(w, d), g = Math.min.apply(0, list.map(function (o) { return o === w ? 1e9 : away(o, q.x, q.y); }));
+                if (g > m) { m = g; w.mid = q; }
             }
-        }
-        ctx.strokeStyle = 'rgba(8,16,32,.55)'; ctx.lineWidth = (line + 6) / k; ctx.stroke(road);
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = (line + 3) / k; ctx.stroke(road);
-        ctx.strokeStyle = '#2b7fff'; ctx.lineWidth = line / k; ctx.stroke(road);
-        ctx.setLineDash([0.01, 11 / k]);
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 8 / k; ctx.stroke(foot);
-        ctx.strokeStyle = '#2b7fff'; ctx.lineWidth = 5.5 / k; ctx.stroke(foot);
-        ctx.setLineDash([]);
+        });
+        return list;
     }
+    function spot(w, d) {
+        d = Math.max(0, Math.min(w.len - 0.01, d));
+        var g = w.legs[w.legs.length - 1]; for (var j = 0; j < w.legs.length; j++) if (d < w.legs[j].at + w.legs[j].len) { g = w.legs[j]; break; }
+        return along(g, d - g.at);
+    }
+    function along(g, d) {
+        d = Math.max(0, Math.min(g.len, d));
+        for (var i = 1; i < g.pts.length - 1 && g.pts[i].d < d; i++);
+        var a = g.pts[i - 1], b = g.pts[i], t = (d - a.d) / (b.d - a.d || 1);
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    }
+    function away(w, x, y) {
+        var m = 1e9;
+        w.legs.forEach(function (g) {
+            for (var i = 1; i < g.pts.length; i++) {
+                var a = g.pts[i - 1], b = g.pts[i], dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+                m = Math.min(m, Math.hypot(x - a.x - t * dx, y - a.y - t * dy));
+            }
+        });
+        return m;
+    }
+    function angle(t) { return ((t % 360) + 540) % 360 - 180; }
+    function reach(n, from, left) { return left <= 0 || near[n].some(function (m) { return m[0] !== from && reach(m[0], n, left - m[2]); }); }
+    /* a real crossing: some other road, long enough to be seen, leaves from here */
+    function crossing(pts, i) {
+        var q = pts[i]; if (q.n === undefined || near[q.n].length < 3) return false;
+        function dir(x, y) { return Math.atan2(y - q.y, x - q.x) * 180 / Math.PI; }
+        var a = dir(pts[i - 1].x, pts[i - 1].y), b = pts[i + 1] ? dir(pts[i + 1].x, pts[i + 1].y) : a;
+        return near[q.n].some(function (m) { var c = dir(px(m[0]), py(m[0])); return Math.abs(angle(c - a)) > 12 && Math.abs(angle(c - b)) > 12 && reach(m[0], q.n, 14 - m[2]); });
+    }
+    function describe(w) {
+        var mine = {}; route.stops.forEach(function (q) { if (q.id) mine[q.id] = 1; });
+        w.by = [];
+        w.legs.forEach(function (g) {
+            var pts = g.pts, steps = [], i;
+            function bearing(d, e) { var a = along(g, d), b = along(g, e); return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; }
+            function turn(d) { return angle(bearing(d, Math.min(g.len, d + 9)) - bearing(Math.max(0, d - 9), d)); }
+            function kind(l) { return l > 0 ? 1 : l; }
+            for (i = 1; i < pts.length; i++) {
+                var k = kind(pts[i].l), d = pts[i - 1].d, last = steps[steps.length - 1], run = 0;
+                for (var j = i; j < pts.length && kind(pts[j].l) === k; j++) run = pts[j].d - d;
+                if (!last) { if (run >= 6 || j === pts.length) steps.push({ k: k, d: 0, b: bearing(0, 12) }); }
+                else if (k !== last.k && run >= 6) steps.push({ k: k, d: d, t: turn(d), sw: true });
+                else if (k === 1 && crossing(pts, i - 1) && Math.abs(turn(d)) > 38 && d - last.d > 9 && g.len - d > 5) steps.push({ k: k, d: d, t: turn(d) });
+            }
+            D.places.forEach(function (p) {
+                if (mine[p.id]) return;
+                var m = 15, at = -1, q, e;
+                for (var d = 0; d <= g.len; d += 4) { q = along(g, d); e = Math.hypot(q.x - p.x, q.y - p.y); if (e < m) { m = e; at = d; } }
+                if (at < 0) return;
+                for (var i = steps.length - 1; i > 0 && steps[i].d > at; i--);
+                var b = { d: at, id: p.id }; w.by.push(b);
+                var nx = steps[i + 1];
+                if (nx && nx.d - at < 16) i++;
+                (steps[i].by = steps[i].by || []).push(b);
+            });
+            steps.forEach(function (s, n) {
+                if (!s.by) return;
+                s.by.sort(function (a, b) { return a.d - b.d; });
+                if (n && Math.abs(s.by[0].d - s.d) < 16) s.near = s.by.shift().id;
+            });
+            g.steps = steps;
+        });
+        w.p = calm ? 1 : 0;
+    }
+
+    /* --- drawing on the map --- */
+    function strokes(w, show) {
+        var road = new Path2D(), foot = new Path2D();
+        w.legs.forEach(function (g) {
+            var run = [], was = null;
+            function flush() { if (run.length > 1) trace(was ? road : foot, run); }
+            for (var i = 1; i < g.pts.length; i++) {
+                var a = g.pts[i - 1], b = g.pts[i], r = b.l > 0;
+                if (g.at + a.d >= show) break;
+                if (r !== was) { flush(); run = [[a.x, a.y]]; was = r; }
+                var t = Math.min(1, (show - g.at - a.d) / (b.d - a.d || 1));
+                run.push([a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t]);
+            }
+            flush();
+        });
+        return { road: road, foot: foot };
+    }
+    function drawWays(base) {
+        var line = Math.max(5, Math.min(11, base * k * 1.5));
+        route.ways.forEach(function (w) { if (w !== route.way) one(w, false); });
+        one(route.way, true);
+        function one(w, on) {
+            if (!w.all) w.all = strokes(w, Infinity);
+            var s = on && w.p < 1 ? strokes(w, w.len * w.p) : w.all, z = on ? line : line * 0.8;
+            function put(path, c, l) { ctx.strokeStyle = c; ctx.lineWidth = l / k; ctx.stroke(path); }
+            put(s.road, 'rgba(8,16,32,.5)', z + 6); put(s.road, on ? '#fff' : '#eef3fa', z + 3); put(s.road, on ? '#2b7fff' : '#8ea6c6', z);
+            ctx.setLineDash([0.01, 11 / k]);
+            put(s.foot, 'rgba(8,16,32,.5)', 10); put(s.foot, '#fff', 8); put(s.foot, on ? '#2b7fff' : '#8ea6c6', 5.5);
+            ctx.setLineDash([]);
+        }
+        if (route.hot !== null) {
+            var q = spot(route.way, route.hot);
+            ctx.beginPath(); ctx.arc(q.x, q.y, 9 / k, 0, 7); ctx.fillStyle = '#2b7fff'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5 / k; ctx.stroke();
+        }
+    }
+    function marks() {
+        function at(e, q) { e.style.transform = 'translate(' + Math.round((q.x - cx) * k + vw / 2) + 'px,' + Math.round((q.y - cy) * k + vh / 2) + 'px)'; }
+        route.stops.forEach(function (q, i) {
+            var e = pins[i];
+            if (!e) { e = pins[i] = document.createElement('b'); e.innerHTML = '<span></span>'; layer.appendChild(e); }
+            e.hidden = !q || !route.on; if (!q) return;
+            e.className = 'bm-pin ' + tone(i); e.firstChild.textContent = LET[i]; at(e, q);
+        });
+        pins.forEach(function (e, i) { if (i >= route.stops.length) e.hidden = true; });
+        for (var i = 0; i < 3; i++) {
+            var w = route.ways.length > 1 && route.ways[i], b = bubbles[i];
+            if (!b) { if (!w) continue; b = bubbles[i] = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; layer.appendChild(b); b.addEventListener('click', choose.bind(null, i)); }
+            b.hidden = !w || !w.mid; if (b.hidden) continue;
+            b.className = 'bm-bub' + (w === route.way ? ' on' : ''); b.textContent = i && w.diff ? (w.diff > 0 ? '+' : '\u2212') + Math.abs(w.diff) + '%' : i ? '=' : tr('mp_best'); at(b, w.mid);
+            b.px = (w.mid.x - cx) * k + vw / 2; b.py = (w.mid.y - cy) * k + vh / 2;
+        }
+    }
+    function tone(i) { return i === 0 ? 'a' : i === route.stops.length - 1 ? 'b' : 'm'; }
     function grow() {
         var w = route.way, t0 = 0;
         if (!w || calm) { draw(); return; }
+        w.p = 0;
         requestAnimationFrame(function go(t) {
             if (route.way !== w) return;
             if (!t0) t0 = t;
-            var q = Math.min(1, (t - t0) / 1500); w.p = 1 - Math.pow(1 - q, 2.4); draw();
+            var q = Math.min(1, (t - t0) / 1400); w.p = 1 - Math.pow(1 - q, 2.4); draw();
             if (q < 1) requestAnimationFrame(go);
         });
     }
-    function startRoute(act, to) {
+    function choose(i) { if (moved || route.ways[i] === route.way) return; route.way = route.ways[i]; route.hot = null; steps(); grow(); }
+    /* a tap on a grey way picks it */
+    function tapWay(x, y) {
+        if (route.ways.length < 2) return false;
+        var d = route.ways.map(function (w) { return away(w, x, y) * k; }), cur = route.ways.indexOf(route.way), b = -1;
+        d.forEach(function (v, i) { if (i !== cur && v < 13 && v < d[cur] && (b < 0 || v < d[b])) b = i; });
+        if (b < 0) return false;
+        choose(b); return true;
+    }
+
+    /* --- the panel --- */
+    function startRoute(to) {
         sel = ''; panel.classList.remove('has-card');
-        route.on = true; route.a = null; route.b = to; route.act = act; route.way = null;
-        typed = false; note.classList.remove('open'); routeView();
-        if (!small.matches) ends[act].focus(); else if (!to) panel.classList.add('full');
+        route.on = true; route.stops = [null, to || null]; route.act = 0; route.ways = []; route.way = null; route.hot = null;
+        typed = false; note.classList.remove('open'); rows(); routeView();
+        if (!small.matches) inputs()[0].focus(); else if (!to) panel.classList.add('full');
     }
     function stopRoute() {
-        route.on = false; route.a = route.b = route.way = null; route.act = '';
-        panel.classList.remove('has-route', 'has-way', 'full'); list();
+        route.on = false; route.stops = []; route.ways = []; route.way = null; route.act = -1; ask.hidden = true;
+        panel.classList.remove('has-route', 'has-way', 'full', 'edit'); list();
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
         draw();
     }
-    function pick(q) {
-        if (!q || !route.act) return;
-        route[route.act] = q; typed = false;
-        route.act = !route.a ? 'a' : !route.b ? 'b' : '';
-        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-        routeView(true);
-        if (route.act && !small.matches) ends[route.act].focus();
+    function rows() {
+        var n = route.stops.length;
+        rowsEl.innerHTML = route.stops.map(function (q, i) {
+            var ph = tr(i === 0 ? 'mp_from' : i === n - 1 ? 'mp_to' : 'mp_stop');
+            return '<div class="bm-row"><b class="bm-dot ' + tone(i) + '">' + LET[i] + '</b><input type="text" autocomplete="off" spellcheck="false" placeholder="' + W.esc(ph) + '" aria-label="' + W.esc(ph) + '">' +
+                (n > 2 ? '<button type="button" class="bm-del" aria-label="Remove">' + ICON.x + '</button>' : '') +
+                '<button type="button" class="bm-grab" aria-label="Move">' + ICON.grab + '</button></div>';
+        }).join('');
+        routeEl.classList.toggle('many', n > 3); routeEl.classList.toggle('max', n >= MAX);
     }
     function routeView(fresh) {
-        var both = route.a && route.b;
-        if (both && (fresh || !route.way)) { route.way = findWay(route.a, route.b); } else if (!both) route.way = null;
-        panel.classList.add('has-route'); panel.classList.toggle('has-way', !!both && !route.act);
-        ['a', 'b'].forEach(function (e) { if (!(typed && route.act === e)) ends[e].value = endName(route[e]); ends[e].parentNode.classList.toggle('act', route.act === e); });
-        if (both) {
+        var ok = full();
+        if (ok && (fresh || !route.way)) { route.ways = findWays(); route.way = route.ways[0]; route.hot = null; }
+        else if (!ok) { route.ways = []; route.way = null; }
+        panel.classList.add('has-route'); panel.classList.toggle('has-way', ok && route.act < 0);
+        inputs().forEach(function (f, i) { if (!(typed && route.act === i)) f.value = endName(route.stops[i]); f.parentNode.classList.toggle('act', route.act === i); });
+        if (ok) {
             steps();
-            if (fresh) { panel.classList.remove('full'); note.classList.remove('open'); frame(); grow(); }
+            if (fresh) { panel.classList.remove('full', 'edit'); note.classList.remove('open'); frame(); grow(); }
             try { history.replaceState(null, '', '#' + routeHash()); } catch (e) {}
         }
         list(); draw();
     }
+    function nextEmpty() { return route.stops.indexOf(null); }
+    function pick(q) {
+        if (!q) return;
+        if (route.act < 0) { if (q.id) offer(q); return; }
+        route.stops[route.act] = q; typed = false; route.act = nextEmpty();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        routeView(true);
+        if (route.act >= 0 && !small.matches) inputs()[route.act].focus();
+    }
+    /* with a route on screen, a tap on a place offers to stop there */
+    function offer(q) {
+        if (route.stops.length >= MAX || route.stops.some(function (s) { return s.id === q.id; })) { ask.hidden = true; return; }
+        ask.q = q; $('span', ask).textContent = endName(q); ask.hidden = false;
+        ask.classList.remove('in'); void ask.offsetWidth; ask.classList.add('in');
+    }
+    $('.bm-yes', ask).addEventListener('click', function () {
+        /* put it where the way gets longer the least */
+        var s = route.stops, at = 1, m = Infinity, q = ask.q;
+        for (var i = 1; i < s.length; i++) { var d = Math.hypot(s[i - 1].x - q.x, s[i - 1].y - q.y) + Math.hypot(s[i].x - q.x, s[i].y - q.y) - Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y); if (d < m) { m = d; at = i; } }
+        s.splice(at, 0, q); ask.hidden = true; rows(); routeView(true);
+    });
+    $('.bm-no', ask).addEventListener('click', function () { ask.hidden = true; });
+    $('.bm-add', root).addEventListener('click', function () {
+        if (route.stops.length >= MAX) return;
+        var i = route.stops.length - 1;
+        if (nextEmpty() < 0) { route.stops.splice(i, 0, null); rows(); }
+        route.act = nextEmpty(); routeView(); inputs()[route.act].focus();
+    });
+    $('.bm-rev', root).addEventListener('click', function () { route.stops.reverse(); typed = false; route.act = nextEmpty(); rows(); routeView(true); });
+    /* the order of the stops that makes the shortest trip; start and end stay where they are */
+    $('.bm-sort', root).addEventListener('click', function () {
+        if (!full()) return;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        var s = route.stops, n = s.length, c = s.map(function (a) { return s.map(function (b) { return a === b ? 0 : leg(a, b, {}).c; }); }), best = null, m = Infinity;
+        (function go(path, left, sum) {
+            var l = path[path.length - 1];
+            if (sum >= m) return;
+            if (!left.length) { if (sum + c[l][n - 1] < m - 0.01) { m = sum + c[l][n - 1]; best = path.concat(n - 1); } return; }
+            left.forEach(function (i) { go(path.concat(i), left.filter(function (x) { return x !== i; }), sum + c[l][i]); });
+        })([0], s.map(function (x, i) { return i; }).slice(1, -1), 0);
+        route.stops = best.map(function (i) { return s[i]; }); rows(); routeView(true);
+    });
+    $('.bm-end', root).addEventListener('click', stopRoute);
+    sumEl.addEventListener('click', function () { panel.classList.add('edit', 'full'); });
+    function rowOf(e) { var r = e.target.closest('.bm-row'); return r ? [].indexOf.call(rowsEl.children, r) : -1; }
+    rowsEl.addEventListener('focusin', function (e) {
+        if (e.target.tagName !== 'INPUT') return;
+        route.act = rowOf(e); typed = false; e.target.select(); ask.hidden = true; routeView(); if (small.matches) panel.classList.add('full', 'edit');
+    });
+    rowsEl.addEventListener('input', function () { typed = true; list(); });
+    rowsEl.addEventListener('keydown', function (e) {
+        var i = rowOf(e);
+        if (e.target.tagName === 'INPUT' && e.key === 'Enter') { var b = $('button[data-id]', listEl); if (b && typed && e.target.value.trim()) pick(endOf(b.getAttribute('data-id'))); }
+        if (e.target.classList.contains('bm-grab') && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); var j = i + (e.key === 'ArrowUp' ? -1 : 1); if (shift(i, j)) { route.act = nextEmpty(); routeView(true); $$('.bm-grab', rowsEl)[j].focus(); } }
+    });
+    rowsEl.addEventListener('click', function (e) {
+        if (!e.target.closest('.bm-del')) return;
+        route.stops.splice(rowOf(e), 1); typed = false; route.act = nextEmpty(); rows(); routeView(true);
+    });
+    function shift(i, j) {
+        if (j < 0 || j >= route.stops.length || i === j) return false;
+        route.stops.splice(j, 0, route.stops.splice(i, 1)[0]); typed = false; rows();
+        inputs().forEach(function (f, n) { f.value = endName(route.stops[n]); });
+        return true;
+    }
+    /* drag a stop up or down */
+    var held = -1, shifted = false;
+    rowsEl.addEventListener('pointerdown', function (e) {
+        if (!e.target.closest('.bm-grab')) return;
+        e.preventDefault(); held = rowOf(e); shifted = false; rowsEl.children[held].classList.add('held');
+    });
+    window.addEventListener('pointermove', function (e) {
+        if (held < 0) return;
+        var r = [].map.call(rowsEl.children, function (c) { return c.getBoundingClientRect(); }), j = held;
+        if (held > 0 && e.clientY < r[held - 1].top + r[held - 1].height / 2) j--; else if (held < r.length - 1 && e.clientY > r[held + 1].top + r[held + 1].height / 2) j++;
+        if (j !== held && shift(held, j)) { held = j; shifted = true; rowsEl.children[held].classList.add('held'); }
+    });
+    ['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, function () {
+        if (held < 0) return;
+        held = -1; $$('.held', rowsEl).forEach(function (x) { x.classList.remove('held'); });
+        if (shifted) { route.act = nextEmpty(); routeView(true); }
+    }); });
+    rowsEl.addEventListener('touchmove', function (e) { if (held >= 0) e.preventDefault(); }, { passive: false });
+
     function frame() {
         var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, d = document.documentElement.dir === 'rtl' ? -1 : 1, low = small.matches ? vh * 0.46 : 0;
-        route.way.pts.forEach(function (p) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
+        route.ways.forEach(function (w) { w.legs.forEach(function (g) { g.pts.forEach(function (p) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }); }); });
         var z = Math.min((vw - pad() - (small.matches ? 90 : 200)) / Math.max(20, x1 - x0), (vh - low - (small.matches ? 150 : 200)) / Math.max(20, y1 - y0), 4.2);
         z = Math.max(kmin, z);
         /* the pins stand above their point, under the buttons at the top */
         fly(small.matches && z * D.w < vw ? D.w / 2 : (x0 + x1) / 2 - d * pad() / 2 / z, (y0 + y1) / 2 + (low / 2 - 45) / z, z, 1100);
     }
-    function roadName(l) { return l > 0 ? tr('mp_road').replace('#', 'LV' + l) : tr(l ? 'mp_water' : 'mp_off'); }
+    function fill(key, v) { return tr(key).replace('#', v); }
     function steps() {
-        var w = route.way, h = '<div class="bm-share" aria-hidden="true">', keys = ['1', '2', '3', '4', '0', '-1'].filter(function (l) { return (w.share[l] || 0) / w.len > 0.01; });
-        h += keys.map(function (l) { return '<i class="r' + l + '" style="flex-grow:' + Math.round(w.share[l]) + '"></i>'; }).join('') + '</div><p class="bm-legend">';
-        h += keys.map(function (l) { return '<span><i class="r' + l + '"></i>' + W.esc(roadName(+l)) + ' ' + Math.max(1, Math.round(w.share[l] / w.len * 100)) + '%</span>'; }).join('') + '</p><ol class="bm-steps">';
-        h += '<li class="end"><b class="bm-dot a">A</b><div><strong>' + W.esc(endName(route.a)) + '</strong></div></li>';
-        w.steps.forEach(function (s, i) {
-            var head = s.t === undefined ? '' : Math.abs(s.t) < 32 ? 'mp_on' : s.t > 0 ? 'mp_right' : 'mp_left';
-            var rot = s.t === undefined ? s.b + 90 : Math.abs(s.t) < 32 ? 0 : s.t > 0 ? 90 : -90;
-            h += '<li><button type="button" data-d="' + s.d + '"><span class="ar" style="transform:rotate(' + Math.round(rot) + 'deg)">' + ICON.up + '</span><div><strong>' + W.esc(head ? tr(head) : tr('mp_go')) + '</strong><em><i class="r' + s.l + '"></i>' + W.esc(roadName(s.l)) + '</em>' +
-                (s.by ? '<small>' + W.esc(tr('mp_by')) + ' ' + W.esc(s.by.slice(0, 5).map(function (b) { return byId[b.id].label; }).join(', ')) + '</small>' : '') + '</div></button></li>';
+        var w = route.way, h = '', last = route.stops.length - 1;
+        h += '<div class="bm-alts" role="group">' + route.ways.map(function (o, i) {
+            var sub = !i ? tr('mp_best') : !o.diff ? tr('mp_same') : fill(o.diff > 0 ? 'mp_longer' : 'mp_shorter', Math.abs(o.diff));
+            return '<button type="button" data-w="' + i + '" aria-pressed="' + (o === w) + '"><i></i><span><strong>' + W.esc(o.via ? fill('mp_via', byId[o.via].label) : endName(route.stops[last])) + '</strong><small>' + W.esc(sub) + '</small></span></button>';
+        }).join('') + '</div><ol class="bm-steps">';
+        function stop(i) { return '<li class="end"><b class="bm-dot ' + tone(i) + '">' + LET[i] + '</b><strong>' + W.esc(endName(route.stops[i])) + '</strong></li>'; }
+        w.legs.forEach(function (g, n) {
+            h += stop(n);
+            g.steps.forEach(function (s) {
+                var side = Math.abs(s.t) < 32 ? 0 : s.t > 0 ? 90 : -90, head, rot = s.t === undefined ? s.b + 90 : side;
+                if (s.k < 1 && s.k === 0) head = 'mp_off'; else if (s.k < 0) head = 'mp_water';
+                else if (s.t === undefined) head = 'mp_go'; else if (s.sw) head = 'mp_join'; else head = s.t > 0 ? 'mp_right' : 'mp_left';
+                var by = (s.by || []).slice(0, 6).map(function (b) { return byId[b.id].label; }).join(', ');
+                h += '<li><button type="button" data-d="' + (g.at + s.d).toFixed(1) + '"' + (s.k < 1 ? ' class="foot"' : '') + '><span class="ar"><i style="transform:rotate(' + Math.round(rot) + 'deg)">' + ICON.up + '</i></span><span><strong>' + W.esc(tr(head)) +
+                    (s.near ? ' <em>' + W.esc(fill('mp_near', byId[s.near].label)) + '</em>' : '') + '</strong>' + (by ? '<small>' + W.esc(tr('mp_by')) + ' ' + W.esc(by) + '</small>' : '') + '</span></button></li>';
+            });
         });
-        h += '<li class="end"><b class="bm-dot b">B</b><div><strong>' + W.esc(endName(route.b)) + '</strong></div></li></ol>';
-        wayEl.innerHTML = h + '<button type="button" class="bm-copy">' + ICON.link + '<span>' + W.esc(tr('mp_link')) + '</span></button>';
+        wayEl.innerHTML = h + stop(last) + '</ol><button type="button" class="bm-copy">' + ICON.link + '<span>' + W.esc(tr('mp_link')) + '</span></button>';
+        sumEl.firstElementChild.textContent = route.stops.map(endName).join(' \u2192 ');
     }
     wayEl.addEventListener('click', function (e) {
-        var b = e.target.closest('button[data-d]');
+        var a = e.target.closest('button[data-w]'), b = e.target.closest('button[data-d]');
+        if (a) { choose(+a.getAttribute('data-w')); return; }
         if (!b) { copyLink(e, routeHash()); return; }
-        var d = +b.getAttribute('data-d'), w = route.way, i = 1; while (i < w.pts.length - 1 && w.pts[i].d <= d) i++;
-        var q = w.pts[i - 1], z = Math.max(k, 3.4);
+        route.hot = +b.getAttribute('data-d'); panel.classList.remove('full');
+        $$('.now', wayEl).forEach(function (x) { x.classList.remove('now'); }); b.classList.add('now');
+        var q = spot(route.way, route.hot), z = Math.max(k, 3.4);
         fly(q.x - (document.documentElement.dir === 'rtl' ? -1 : 1) * pad() / 2 / z, q.y + (small.matches ? vh * 0.23 / z : 0), z, 800);
     });
-    ['a', 'b'].forEach(function (e) {
-        var f = ends[e];
-        f.addEventListener('focus', function () { route.act = e; typed = false; f.select(); routeView(); if (small.matches) panel.classList.add('full'); });
-        f.addEventListener('input', function () { typed = true; list(); });
-        f.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { var b = $('button[data-id]', listEl); if (b && typed && f.value.trim()) pick(endOf(b.getAttribute('data-id'))); } });
-    });
-    $('.bm-swap', root).addEventListener('click', function () {
-        var t = route.a; route.a = route.b; route.b = t; typed = false;
-        route.act = !route.a ? 'a' : !route.b ? 'b' : ''; routeView(true);
-    });
-    $('.bm-end', root).addEventListener('click', stopRoute);
 
     /* ---------- start ---------- */
     try { setZones(JSON.parse($('#bm-zones').textContent.replace(/<!--[^>]*-->/g, ''))); } catch (e) { setZones([]); }
@@ -622,5 +853,5 @@
     window.addEventListener('resize', resize);
     if (window.ResizeObserver) new ResizeObserver(resize).observe(root);
     if (dark.addEventListener) dark.addEventListener('change', draw);
-    new MutationObserver(function () { list(); if (sel) card(); if (route.on) routeView(); measure(); clamp(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    new MutationObserver(function () { list(); if (sel) card(); if (route.on) { rows(); routeView(); } measure(); clamp(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
 })();
