@@ -1,12 +1,12 @@
 {
   "project": "Wayback to Deci",
   "page": "https://paperocolui.github.io/waybacktodeci/status.html",
-  "last_update": "2027-01-01T20:36:55.039377+00:00",
-  "total": 95,
+  "last_update": "2027-01-02T14:35:18.400305+00:00",
+  "total": 97,
   "ready": {
     "label": "Ready",
-    "count": 59,
-    "percent": 62,
+    "count": 63,
+    "percent": 65,
     "zones": [
       "Sibashin",
       "Training Airport Offices (Sibashin)",
@@ -66,13 +66,17 @@
       "Muslavl Quarry",
       "Koloya",
       "Vsesnoy - Village",
-      "Tauvny - Town"
+      "Tauvny - Town",
+      "Easter Egg House",
+      "YES",
+      "Klimovets Town",
+      "Klimovets - Harbour"
     ]
   },
   "wip": {
     "label": "Work in Progress",
-    "count": 25,
-    "percent": 26,
+    "count": 23,
+    "percent": 24,
     "zones": [
       "Vault A",
       "Grodedovo",
@@ -96,15 +100,13 @@
       "Borisodedovo Metro Station",
       "Zhigurechny",
       "Sterlista Farmhouse",
-      "Klimovets - Harbour",
-      "Klimovets Town",
       "Radio Station"
     ]
   },
   "todo": {
     "label": "Not Started Yet",
     "count": 11,
-    "percent": 12,
+    "percent": 11,
     "zones": [
       "Chapaluk Lighthouse",
       "SCP Bunker",

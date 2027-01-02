@@ -4,21 +4,21 @@
 
 ## Current status of the Bukovka map rebuild
 
-Last update: 01/01/2027 (day/month/year)
+Last update: 02/01/2027 (day/month/year)
 
-- Ready: 62% (59 of 95 builds/zones/turfs)
-- Work in Progress: 26% (25 of 95 builds/zones/turfs)
-- Not Started Yet: 12% (11 of 95 builds/zones/turfs)
+- Ready: 65% (63 of 97 builds/zones/turfs)
+- Work in Progress: 24% (23 of 97 builds/zones/turfs)
+- Not Started Yet: 11% (11 of 97 builds/zones/turfs)
 
 These figures are current and replace any older percentage mentioned in the news posts below.
 
 ### Ready
 
-Sibashin, Training Airport Offices (Sibashin), Nadym, Jericho, Volcano, Krogszav, Fort Narodnaya, Weather Station, Bozkov Farmhouse, Polowzki Gas Station, Stazko, Alkotov, Lesngadan Factory Complex, Tolyamyssk Bridge (Safebridge + Checkpoints), Komsovropol Farmhouse, Duborg, Train Station, Roslanza, Bukovka Republic Police Department (Borisodedovo), Church, Farmville, Nico's Farm, Scrapyard, Borisodedovo, Griznkov - Town, Mebna Farmhouse, Purtsy Farmhouse, Berokza, Shooting Range, Second Safezone, Polebirsk Military Outpost, Buzutov Fishing House, Bukovka Training Airfield, Saw Mill, Kironsk Warehouse, Military Outpost, Birobikhov Metro Station, Darinkas Nu - Oil Rig, Krovoyarsk Bridge, Laboratory, Military Base, Obnirtau Military Checkpoint, Clan Graveyard (Tauvny), Obnirtau Village, Ussuringru, Navodneniye s Severa Dam, Bukovka MBRS, Kaspikutsk Harbour, Blagovekin (Farmouse & Gas Station), Ovalklov, Bukovka Cargo, Mebna Bridge, Sarnograd, Borisogorsk Farmhouse, Hydra Bunker, Muslavl Quarry, Koloya, Vsesnoy - Village, Tauvny - Town
+Sibashin, Training Airport Offices (Sibashin), Nadym, Jericho, Volcano, Krogszav, Fort Narodnaya, Weather Station, Bozkov Farmhouse, Polowzki Gas Station, Stazko, Alkotov, Lesngadan Factory Complex, Tolyamyssk Bridge (Safebridge + Checkpoints), Komsovropol Farmhouse, Duborg, Train Station, Roslanza, Bukovka Republic Police Department (Borisodedovo), Church, Farmville, Nico's Farm, Scrapyard, Borisodedovo, Griznkov - Town, Mebna Farmhouse, Purtsy Farmhouse, Berokza, Shooting Range, Second Safezone, Polebirsk Military Outpost, Buzutov Fishing House, Bukovka Training Airfield, Saw Mill, Kironsk Warehouse, Military Outpost, Birobikhov Metro Station, Darinkas Nu - Oil Rig, Krovoyarsk Bridge, Laboratory, Military Base, Obnirtau Military Checkpoint, Clan Graveyard (Tauvny), Obnirtau Village, Ussuringru, Navodneniye s Severa Dam, Bukovka MBRS, Kaspikutsk Harbour, Blagovekin (Farmouse & Gas Station), Ovalklov, Bukovka Cargo, Mebna Bridge, Sarnograd, Borisogorsk Farmhouse, Hydra Bunker, Muslavl Quarry, Koloya, Vsesnoy - Village, Tauvny - Town, Easter Egg House, YES, Klimovets Town, Klimovets - Harbour
 
 ### Work in Progress
 
-Vault A, Grodedovo, Dezlotov, Orezny (Town & Metro), Biysk Prison, Griznkov - Farmhouse, Nakhomara, Kopeleuz Factory Block, Birobikhov Training Facility, North Birobikhov, South Birobikhov, Spawn, Vault U, Vault B, Vault Z, Prison Bunker, Veles ka'yer, Powerplant, Kironsk Bandit Camp, Borisodedovo Metro Station, Zhigurechny, Sterlista Farmhouse, Klimovets - Harbour, Klimovets Town, Radio Station
+Vault A, Grodedovo, Dezlotov, Orezny (Town & Metro), Biysk Prison, Griznkov - Farmhouse, Nakhomara, Kopeleuz Factory Block, Birobikhov Training Facility, North Birobikhov, South Birobikhov, Spawn, Vault U, Vault B, Vault Z, Prison Bunker, Veles ka'yer, Powerplant, Kironsk Bandit Camp, Borisodedovo Metro Station, Zhigurechny, Sterlista Farmhouse, Radio Station
 
 ### Not Started Yet
 
