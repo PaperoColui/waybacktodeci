@@ -4,21 +4,21 @@
 
 ## Current status of the Bukovka map rebuild
 
-Last update: 31/12/2026 (day/month/year)
+Last update: 01/01/2027 (day/month/year)
 
-- Ready: 61% (56 of 92 builds/zones/turfs)
-- Work in Progress: 27% (25 of 92 builds/zones/turfs)
-- Not Started Yet: 12% (11 of 92 builds/zones/turfs)
+- Ready: 62% (59 of 95 builds/zones/turfs)
+- Work in Progress: 26% (25 of 95 builds/zones/turfs)
+- Not Started Yet: 12% (11 of 95 builds/zones/turfs)
 
 These figures are current and replace any older percentage mentioned in the news posts below.
 
 ### Ready
 
-Sibashin, Training Airport Offices (Sibashin), Nadym, Jericho, Volcano, Krogszav, Fort Narodnaya, Weather Station, Bozkov Farmhouse, Polowzki Gas Station, Stazko, Alkotov, Lesngadan Factory Complex, Tolyamyssk Bridge (Safebridge + Checkpoints), Komsovropol Farmhouse, Duborg, Train Station, Roslanza, Bukovka Republic Police Department (Borisodedovo), Church, Farmville, Nico's Farm, Scrapyard, Borisodedovo, Griznkov - Town, Mebna Farmhouse, Purtsy Farmhouse, Berokza, Shooting Range, Second Safezone, Polebirsk Military Outpost, Buzutov Fishing House, Bukovka Training Airfield, Saw Mill, Kironsk Warehouse, Military Outpost, Birobikhov Metro Station, Obnirtau Military Checkpoint, Obnirtau Village, Bukovka Cargo, Military Base, Laboratory, Krovoyarsk Bridge, Ovalklov, Borisogorsk Farmhouse, Hydra Bunker, Bukovka MBRS, Blagovekin (Farmouse & Gas Station), Ussuringru, Kaspikutsk Harbour, Darinkas Nu - Oil Rig, Clan Graveyard (Tauvny), Mebna Bridge, Sarnograd, Muslavl Quarry, Navodneniye s Severa Dam
+Sibashin, Training Airport Offices (Sibashin), Nadym, Jericho, Volcano, Krogszav, Fort Narodnaya, Weather Station, Bozkov Farmhouse, Polowzki Gas Station, Stazko, Alkotov, Lesngadan Factory Complex, Tolyamyssk Bridge (Safebridge + Checkpoints), Komsovropol Farmhouse, Duborg, Train Station, Roslanza, Bukovka Republic Police Department (Borisodedovo), Church, Farmville, Nico's Farm, Scrapyard, Borisodedovo, Griznkov - Town, Mebna Farmhouse, Purtsy Farmhouse, Berokza, Shooting Range, Second Safezone, Polebirsk Military Outpost, Buzutov Fishing House, Bukovka Training Airfield, Saw Mill, Kironsk Warehouse, Military Outpost, Birobikhov Metro Station, Darinkas Nu - Oil Rig, Krovoyarsk Bridge, Laboratory, Military Base, Obnirtau Military Checkpoint, Clan Graveyard (Tauvny), Obnirtau Village, Ussuringru, Navodneniye s Severa Dam, Bukovka MBRS, Kaspikutsk Harbour, Blagovekin (Farmouse & Gas Station), Ovalklov, Bukovka Cargo, Mebna Bridge, Sarnograd, Borisogorsk Farmhouse, Hydra Bunker, Muslavl Quarry, Koloya, Vsesnoy - Village, Tauvny - Town
 
 ### Work in Progress
 
-Vault A, Grodedovo, Dezlotov, Orezny (Town & Metro), Biysk Prison, Griznkov - Farmhouse, Nakhomara, Kopeleuz Factory Block, Birobikhov Training Facility, North Birobikhov, South Birobikhov, Spawn, Vault U, Vault B, Vault Z, Prison Bunker, Radio Station, Sterlista Farmhouse, Veles ka'yer, Klimovets - Harbour, Borisodedovo Metro Station, Powerplant, Kironsk Bandit Camp, Zhigurechny, Klimovets Town
+Vault A, Grodedovo, Dezlotov, Orezny (Town & Metro), Biysk Prison, Griznkov - Farmhouse, Nakhomara, Kopeleuz Factory Block, Birobikhov Training Facility, North Birobikhov, South Birobikhov, Spawn, Vault U, Vault B, Vault Z, Prison Bunker, Veles ka'yer, Powerplant, Kironsk Bandit Camp, Borisodedovo Metro Station, Zhigurechny, Sterlista Farmhouse, Klimovets - Harbour, Klimovets Town, Radio Station
 
 ### Not Started Yet
 
@@ -41,6 +41,10 @@ Chapaluk Lighthouse, SCP Bunker, Hell, Green Island Radio Base, Porkhov Fortress
 - [Status as data](https://paperocolui.github.io/waybacktodeci/status.json)
 
 ## News (newest first; each post describes the situation on its own date)
+
+### 01/01/2027 — Happy New Year from Wayback to Deci Team
+
+The building of Bukovka is going great, we're near to reach 60% of the map completed, stay tuned! More news and infos are coming soon...
 
 ### 30/11/2026 — Update & News
 
